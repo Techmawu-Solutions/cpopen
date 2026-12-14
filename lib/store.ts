@@ -33,8 +33,8 @@ export interface Profile {
   personalisation: boolean;
   portfolioPublic: boolean;
   notifications: "instant" | "daily" | "weekly" | "off";
-  /** Arrived from a partner (ClassProject) with a subject and level (spec section 25). */
-  fromPartner?: { partner: "classproject"; subject?: string; level?: string };
+  /** Arrived from a partner (Katon360 Classroom) with a subject and level (spec section 25). */
+  fromPartner?: { partner: "katon360-classroom"; subject?: string; level?: string };
 }
 
 export interface ActivityProgress {
@@ -273,7 +273,7 @@ export const EMPTY: OpenState = {
 
 export const useOpen = create<OpenState>()(
   persist(() => EMPTY, {
-    name: "classproject-open",
+    name: "katon360-classroom-open",
     version: STATE_VERSION,
     migrate: () => EMPTY,
   }),

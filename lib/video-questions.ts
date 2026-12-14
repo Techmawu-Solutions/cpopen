@@ -2,7 +2,7 @@ import type { VideoQuestion } from "@/lib/types";
 
 /**
  * When in-video questions appear (FR-VP-4), shared by the lesson video and the
- * recorded lectures. The same rules as ClassProject's interactive video (cp spec
+ * recorded lectures. The same rules as Katon360 Classroom's interactive video (cp spec
  * section 26.3): questions appear as playback reaches them, several close
  * together queue up, and a forward seek stops at the first required question
  * not yet answered. Going back is always allowed.

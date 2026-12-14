@@ -43,7 +43,7 @@ export default function PortfolioPage() {
             </label>
             {s.profile?.portfolioPublic && (
               <Link href={`/p/${s.profile.handle}`} className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
-                open.classproject.com/p/{s.profile.handle} <ExternalLink className="size-3.5" />
+                open.katon360classroom.com/p/{s.profile.handle} <ExternalLink className="size-3.5" />
               </Link>
             )}
           </>

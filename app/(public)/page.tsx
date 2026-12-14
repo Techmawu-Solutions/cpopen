@@ -149,11 +149,11 @@ export default function Landing() {
       <section className="rounded-3xl bg-primary p-8 text-primary-foreground">
         <div className="flex flex-wrap items-center gap-6">
           <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-semibold">Coming from ClassProject?</h2>
+            <h2 className="text-2xl font-semibold">Coming from Katon360 Classroom?</h2>
             <p className="mt-1 opacity-90">Find free courses matched to your school subjects — safe for students, with no school data shared.</p>
           </div>
-          <LinkButton href="/partners/classproject" variant="secondary" size="lg">
-            For ClassProject students <ArrowRight />
+          <LinkButton href="/partners/katon360-classroom" variant="secondary" size="lg">
+            For Katon360 Classroom students <ArrowRight />
           </LinkButton>
         </div>
       </section>

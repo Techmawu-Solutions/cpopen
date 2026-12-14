@@ -84,7 +84,7 @@ export function AppShell({ children, requireAuth }: { children: React.ReactNode;
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-          <Link href={signedIn ? HOME_FOR[role] : "/"} aria-label="ClassProject Open home">
+          <Link href={signedIn ? HOME_FOR[role] : "/"} aria-label="Katon360 Classroom Open home">
             <Logo />
           </Link>
           {signedIn && (
@@ -194,7 +194,7 @@ export function AppShell({ children, requireAuth }: { children: React.ReactNode;
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
 
       <footer className="border-t py-6 text-center text-xs text-muted-foreground">
-        ClassProject Open — clickable prototype on mock data (spec section 22, phase P0). Everything you do is saved in this browser only.
+        Katon360 Classroom Open — clickable prototype on mock data (spec section 22, phase P0). Everything you do is saved in this browser only.
       </footer>
     </div>
   );

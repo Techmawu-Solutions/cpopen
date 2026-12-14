@@ -16,7 +16,7 @@ export function Logo({ className }: { className?: string }) {
         </svg>
       </span>
       <span data-no-translate>
-        ClassProject <span className="text-primary">Open</span>
+        Katon360 Classroom <span className="text-primary">Open</span>
       </span>
     </span>
   );

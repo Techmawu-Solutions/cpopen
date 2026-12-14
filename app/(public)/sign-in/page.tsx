@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { HOME_FOR, PERSONAS, STAFF_PERSONAS, resetDemo, signInAs } from "@/lib/personas";
 import { useOpen, type PersonaId } from "@/lib/store";
 
-/** Demo sign-in: one click per persona, like ClassProject's demo accounts. */
+/** Demo sign-in: one click per persona, like Katon360 Classroom's demo accounts. */
 export default function SignIn() {
   return (
     <Suspense>

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { partnerRecommendations } from "@/lib/partner";
 
 /**
- * GET /api/v1/partner/recommendations — the ClassProject partner API
+ * GET /api/v1/partner/recommendations — the Katon360 Classroom partner API
  * (spec section 25.3). Requests are signed:
  *   X-Partner-Key:       client id
  *   X-Partner-Timestamp: unix seconds (rejected if older than 5 minutes)
@@ -19,7 +19,7 @@ const CLIENTS: Record<string, string> = {
   "classproject-demo": process.env.PARTNER_CLASSPROJECT_SECRET ?? "demo-secret-change-me",
 };
 
-/** Countries whose ClassProject catalogue codes Open has mapped to its courses. */
+/** Countries whose Katon360 Classroom catalogue codes Open has mapped to its courses. */
 const MAPPED_COUNTRIES = new Set(["GH"]);
 
 const FORBIDDEN = ["student", "student_id", "user", "user_id", "name", "email", "school"];
@@ -48,7 +48,7 @@ export function GET(req: NextRequest) {
   const subjects = (params.get("subjects") ?? "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
   if (!subjects.length) return NextResponse.json({ error: "subjects is required, e.g. subjects=EMATH,ICT" }, { status: 422 });
   const level = params.get("level")?.toUpperCase() ?? null;
-  // ClassProject keeps one catalogue per country, so subject codes only mean something with
+  // Katon360 Classroom keeps one catalogue per country, so subject codes only mean something with
   // their country (spec section 25.3). Open's subject mappings exist for Ghana so far.
   const country = (params.get("country") ?? "GH").toUpperCase();
   if (!/^[A-Z]{2}$/.test(country)) return NextResponse.json({ error: "country must be an ISO 3166-1 alpha-2 code, e.g. GH" }, { status: 422 });

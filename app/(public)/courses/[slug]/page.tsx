@@ -33,18 +33,19 @@ function Body() {
   const router = useRouter();
   const course = courseBySlug.get(slug);
   const s = useOpen();
-  const ref = params.get("ref");
+  // "classproject" is the platform's name before December 2026; links sent then still carry it.
+  const fromPartner = ["katon360-classroom", "classproject"].includes(params.get("ref") ?? "");
   const subject = params.get("subject") ?? undefined;
   const level = params.get("level") ?? undefined;
   const logged = useRef(false);
 
   // Anonymous partner referral (spec section 25.2): subject and level only.
   useEffect(() => {
-    if (ref === "classproject" && course && !logged.current) {
+    if (fromPartner && course && !logged.current) {
       logged.current = true;
       setOpen((st) => ({ referrals: [...st.referrals, { subject, level, course: course.slug, at: new Date().toISOString() }] }), false);
     }
-  }, [ref, course, subject, level]);
+  }, [fromPartner, course, subject, level]);
 
   if (!course)
     return (
@@ -64,13 +65,13 @@ function Body() {
 
   return (
     <div className="space-y-8">
-      {ref === "classproject" && (
+      {fromPartner && (
         <div className="rounded-2xl border border-primary/30 bg-accent/60 p-4">
           <p className="font-medium">
             <School className="mr-1.5 inline size-4" />
-            Recommended by ClassProject{subject ? ` for ${SUBJECT_NAMES[subject] ?? subject}` : ""}{level ? ` · ${level.replace(/(\D+)(\d)/, "$1 $2")}` : ""}
+            Recommended by Katon360 Classroom{subject ? ` for ${SUBJECT_NAMES[subject] ?? subject}` : ""}{level ? ` · ${level.replace(/(\D+)(\d)/, "$1 $2")}` : ""}
           </p>
-          <p className="mt-1 text-sm text-muted-foreground">{s.profile ? "" : "You can preview lessons without an account. "}ClassProject shared only the subject and level — not your name, school or grades. Learning here doesn&apos;t count towards school grades.</p>
+          <p className="mt-1 text-sm text-muted-foreground">{s.profile ? "" : "You can preview lessons without an account. "}Katon360 Classroom shared only the subject and level — not your name, school or grades. Learning here doesn&apos;t count towards school grades.</p>
         </div>
       )}
 
@@ -127,7 +128,7 @@ function Body() {
               size="lg"
               onClick={() => {
                 if (!signedIn) return router.push(`/learn/${course.slug}/${first.id}`);
-                enrol(course.slug, ref === "classproject" ? "partner_referral" : "self");
+                enrol(course.slug, fromPartner ? "partner_referral" : "self");
                 toast.success(`Enrolled in ${course.title}`);
                 router.push(`/learn/${course.slug}/${first.id}`);
               }}

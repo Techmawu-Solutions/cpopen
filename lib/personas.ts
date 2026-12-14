@@ -8,16 +8,16 @@ import { applyEvidence } from "@/lib/mastery";
 import { EMPTY, SHARED_KEYS, useOpen, type OpenState, type PersonaId, type Profile } from "@/lib/store";
 import type { EvidenceSource, Mastery } from "@/lib/types";
 
-/** Demo accounts (like ClassProject's one-click personas). */
+/** Demo accounts (like Katon360 Classroom's one-click personas). */
 export const PERSONAS: { id: PersonaId; name: string; blurb: string; detail: string }[] = [
   { id: "kwesi", name: "Kwesi Mensah, 24", blurb: "Career switcher → Data Analyst", detail: "5 weeks into a personal path. Spreadsheets verified, SQL in progress, capstone project started." },
-  { id: "ama", name: "Ama Boateng, 16", blurb: "SHS 2 student from ClassProject", detail: "Arrived from a ClassProject recommendation. Working on quadratics; waiting for a guardian's approval." },
+  { id: "ama", name: "Ama Boateng, 16", blurb: "SHS 2 student from Katon360 Classroom", detail: "Arrived from a Katon360 Classroom recommendation. Working on quadratics; waiting for a guardian's approval." },
   { id: "new", name: "New learner", blurb: "Start from “What do you want to achieve?”", detail: "No history — try the goal prompt, diagnostic and personal path." },
   { id: "mensah", name: "Dr. Kwame Mensah", blurb: "Instructor · Ashesi University", detail: "Instructor studio: add videos and documents, AI drafts that need approval, publish a new version, analytics." },
-  { id: "akua", name: "Akua Danso", blurb: "Content reviewer · ClassProject Open", detail: "Review queue: score new course versions against the quality rubric, approve them or ask for changes." },
+  { id: "akua", name: "Akua Danso", blurb: "Content reviewer · Katon360 Classroom Open", detail: "Review queue: score new course versions against the quality rubric, approve them or ask for changes." },
   { id: "esi", name: "Esi Ofori", blurb: "Mentor · Data Analyst path", detail: "Answers learners' questions and the tutor's safeguarding escalations, follows learners at risk, books sessions." },
   { id: "selase", name: "Selase Agbenyo", blurb: "Learning lead · Volta Logistics (organisation admin)", detail: "The company's private academy: skill coverage heat-map, paths assigned to groups, staff invitations, branding and single sign-on." },
-  { id: "yaw", name: "Yaw Asare", blurb: "Platform super administrator", detail: "Tenants, instructor verification, moderation, AI usage and cost, the ClassProject partner link, system health and payouts." },
+  { id: "yaw", name: "Yaw Asare", blurb: "Platform super administrator", detail: "Tenants, instructor verification, moderation, AI usage and cost, the Katon360 Classroom partner link, system health and payouts." },
 ];
 
 /** Staff accounts are listed apart from learners on the sign-in page. */
@@ -117,7 +117,7 @@ function ama(): OpenState {
   return {
     ...EMPTY,
     persona: "ama",
-    profile: baseProfile({ name: "Ama Boateng", handle: "ama-b", ageBand: "teen", guardian: "pending", hoursPerWeek: 3, preferredDays: ["tue", "thu", "sun"], connectivity: "slow", dataSaver: true, fromPartner: { partner: "classproject", subject: "EMATH", level: "SHS2" } }),
+    profile: baseProfile({ name: "Ama Boateng", handle: "ama-b", ageBand: "teen", guardian: "pending", hoursPerWeek: 3, preferredDays: ["tue", "thu", "sun"], connectivity: "slow", dataSaver: true, fromPartner: { partner: "katon360-classroom", subject: "EMATH", level: "SHS2" } }),
     goals: [{ id: "goal_ama", kind: "exam", label: "Pass WASSCE Elective Maths — quadratics", skills: ["quad-graphs", "quad-square", "quad-formula", "quad-word"], createdAt: ago(4), deadline: ahead(200) }],
     activeGoal: "goal_ama",
     path: [

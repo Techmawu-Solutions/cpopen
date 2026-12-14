@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const LEVELS = ["JHS1", "JHS2", "JHS3", "SHS1", "SHS2", "SHS3"];
 
-export default function ClassProjectLanding() {
+export default function PartnerLanding() {
   return (
     <Suspense>
       <Body />
@@ -18,7 +18,7 @@ export default function ClassProjectLanding() {
   );
 }
 
-/** Landing for ClassProject students (spec section 25): subject-matched, secondary-friendly, free. */
+/** Landing for Katon360 Classroom students (spec section 25): subject-matched, secondary-friendly, free. */
 function Body() {
   const params = useSearchParams();
   const [subjects, setSubjects] = useState<string[]>(() => params.get("subjects")?.split(",") ?? ["EMATH", "ICT"]);
@@ -29,7 +29,7 @@ function Body() {
     <div className="space-y-8">
       <header>
         <p className="flex items-center gap-2 text-sm text-primary">
-          <School className="size-4" /> For ClassProject students
+          <School className="size-4" /> For Katon360 Classroom students
         </p>
         <h1 className="mt-1 text-4xl font-semibold">Go further than the syllabus</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">Free courses matched to your school subjects, safe for students, and they work offline. Pick your subjects and level.</p>
@@ -65,13 +65,13 @@ function Body() {
           <p className="flex items-center gap-2 font-semibold">
             <ShieldCheck className="size-4 text-primary" /> Your privacy
           </p>
-          <p className="mt-2 text-muted-foreground">ClassProject only tells us your subjects and level — never your name, school or grades. If you sign up and you&apos;re under 18, we ask a guardian to approve your account, and it stays private. Learning here doesn&apos;t change your school grades.</p>
+          <p className="mt-2 text-muted-foreground">Katon360 Classroom only tells us your subjects and level — never your name, school or grades. If you sign up and you&apos;re under 18, we ask a guardian to approve your account, and it stays private. Learning here doesn&apos;t change your school grades.</p>
         </div>
         <div className="rounded-2xl border bg-card p-5 text-sm">
           <p className="flex items-center gap-2 font-semibold">
             <Code2 className="size-4 text-primary" /> For developers: the partner API
           </p>
-          <p className="mt-2 text-muted-foreground">ClassProject calls a signed endpoint (spec section 25.3):</p>
+          <p className="mt-2 text-muted-foreground">Katon360 Classroom calls a signed endpoint (spec section 25.3):</p>
           <code className="mt-2 block rounded bg-muted p-2 text-xs break-all">GET /api/v1/partner/recommendations?subjects={subjects.join(",")}&amp;level={level}</code>
           <p className="mt-2 text-xs text-muted-foreground">
             Headers: X-Partner-Key, X-Partner-Timestamp, X-Partner-Signature (HMAC-SHA256). In development,{" "}

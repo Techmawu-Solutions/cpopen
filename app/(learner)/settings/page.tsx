@@ -65,7 +65,7 @@ export default function SettingsPage() {
               const blob = new Blob([JSON.stringify(s, null, 2)], { type: "application/json" });
               const a = document.createElement("a");
               a.href = URL.createObjectURL(blob);
-              a.download = "my-classproject-open-data.json";
+              a.download = "my-katon360-classroom-open-data.json";
               a.click();
               toast.success("Your data was downloaded");
             }}

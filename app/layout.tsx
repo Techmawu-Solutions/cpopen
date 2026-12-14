@@ -8,8 +8,8 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "ClassProject Open — learn what you need, prove what you can do",
-  description: "Prototype of ClassProject Open, the outcome-first global learning platform.",
+  title: "Katon360 Classroom Open — learn what you need, prove what you can do",
+  description: "Prototype of Katon360 Classroom Open, the outcome-first global learning platform.",
 };
 
 export const viewport: Viewport = { themeColor: "#f7f3ec" };

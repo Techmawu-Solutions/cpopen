@@ -1,9 +1,9 @@
-# ClassProject Open — Global MOOC Platform
+# Katon360 Classroom Open — Global MOOC Platform
 ## Product Requirements & Architecture Specification
 
-> **Working name:** *ClassProject Open* (placeholder — rename freely; see section 0.3).
+> **Working name:** *Katon360 Classroom Open* (placeholder — rename freely; see section 0.3).
 > **Source brief:** [`Master Prompt — Next-Generation Global MOOC Platform.md`](Master%20Prompt%20—%20Next-Generation%20Global%20MOOC%20Platform.md) (the original prompt; references like "brief section 14" point there).
-> **Sister product:** ClassProject, the multi-tenant school LMS and virtual classroom in the [cp repository](https://github.com/Techmawu-Solutions/cp) (its spec is `Multi-Tenant LMS & Virtual Classroom — Frontend Product Specification.md` there). The two are **separate platforms** joined by one narrow link: ClassProject recommends Open courses to students by subject (Section 25).
+> **Sister product:** Katon360 Classroom, the multi-tenant school LMS and virtual classroom in the [cp repository](https://github.com/Techmawu-Solutions/cp) (its spec is `Multi-Tenant LMS & Virtual Classroom — Frontend Product Specification.md` there). The two are **separate platforms** joined by one narrow link: Katon360 Classroom recommends Open courses to students by subject (Section 25).
 > **Database:** [`database/schema.sql`](database/schema.sql), explained in [`database/README.md`](database/README.md).
 
 ---
@@ -18,7 +18,7 @@ This section exists so that anyone (a teammate, or a new AI chat) can pick up th
 |---|---|---|
 | Product & architecture spec (the brief's 25 deliverables) | **Draft v1 written — awaiting validation** | this file |
 | Database schema | **Draft v1 — 146 tables, 296 foreign keys; loads cleanly on MySQL 8.4 and MariaDB 10.11** | `database/schema.sql` |
-| ClassProject → Open recommendation link | **Prototype built in ClassProject** (mock Open catalogue, subject-based recommendations, student interests) | ClassProject spec section 49.2; cp repo `lib/mooc.ts` |
+| Katon360 Classroom → Open recommendation link | **Prototype built in Katon360 Classroom** (mock Open catalogue, subject-based recommendations, student interests) | Katon360 Classroom spec section 49.2; cp repo `lib/mooc.ts` |
 | Clickable prototype (P0) | **Built**: Next.js on mock data, port 3001. 8 demo accounts (3 learners, plus instructor, content reviewer, mentor, organisation admin and platform super admin, each with their portal); onboarding with diagnostic; Today; path and planner; skill map; lesson player with tutor; spaced review; project with peer review; credentials with verification; portfolio; instructor studio (courses, uploads, publish workflow, analytics) and public instructor profiles; review queue; mentoring; organisation academy; platform administration; the real signed partner API; interface in English, French, Portuguese and Spanish | the repo root: `app/`, `components/`, `lib/` (see section 21.1) |
 | Open production code (Laravel API, production web) | **Not started**, on purpose. The brief says: *"Do not start implementation until the architecture and product requirements have been validated."* The prototype is how we validate them. | none yet |
 
@@ -34,13 +34,13 @@ Then Phase 1 (Section 22) starts with the backlog in section 23.
 
 Paste something like:
 
-> In the cpopen repo, read `README.md`, then `ClassProject Open — Product Specification.md` section 0 and the Change Log. Continue from section 0.1 "Next step". Keep the spec, `database/schema.sql` and `database/README.md` in step with every change.
+> In the cpopen repo, read `README.md`, then `Katon360 Classroom Open — Product Specification.md` section 0 and the Change Log. Continue from section 0.1 "Next step". Keep the spec, `database/schema.sql` and `database/README.md` in step with every change.
 
 Rules that apply to all work on Open:
 
 1. **Spec first.** Every new requirement is written into this file (in the section it belongs to, plus a Change Log row) before or with the code.
 2. **Schema in step.** Any change to what the platform stores updates `database/schema.sql` and `database/README.md` in the same change, and the schema is re-loaded into an empty MySQL/MariaDB database to prove it runs.
-3. **Separate platform.** Open never reads ClassProject's database and vice versa. They talk only through the signed partner API in section 25.
+3. **Separate platform.** Open never reads Katon360 Classroom's database and vice versa. They talk only through the signed partner API in section 25.
 4. **Numbering is stable.** Sections keep their numbers; add sub-sections (e.g. Section 12.4) rather than renumbering.
 
 ## 0.3 Decision log
@@ -49,19 +49,19 @@ Decisions already taken. Change one only by adding a new row that supersedes it.
 
 | # | Decision | Why | Date |
 |---|---|---|---|
-| D1 | Working name **ClassProject Open**; public web at `open.classproject.com` (placeholder) | Family resemblance with ClassProject; "Open" signals open learning. Rename is a find-and-replace. | Sep 2026 |
-| D2 | **Separate platform**: own codebase, own database, own deploy. Linked to ClassProject only by a signed HTTP partner API | Different users (global adults + teens vs. Ghanaian school tenants), different scale, different release cadence | Sep 2026 |
+| D1 | Working name **Katon360 Classroom Open**; public web at `open.katon360classroom.com` (placeholder) | Family resemblance with Katon360 Classroom; "Open" signals open learning. Rename is a find-and-replace. | Sep 2026 |
+| D2 | **Separate platform**: own codebase, own database, own deploy. Linked to Katon360 Classroom only by a signed HTTP partner API | Different users (global adults + teens vs. Ghanaian school tenants), different scale, different release cadence | Sep 2026 |
 | D3 | **Modular monolith first** (Laravel 12 API + Next.js web), extract services only when scale or team ownership demands it | Brief section 50: "Avoid premature microservices" | Sep 2026 |
-| D4 | **MySQL 8 (InnoDB)** as the transactional store; **OpenSearch** for keyword + vector search; **ClickHouse** for analytics; **Redis** for cache/queues; S3-compatible object storage + CDN | Same operational family as ClassProject (MySQL/Laravel); brief section 33 separates transactional, search, analytics, video and AI workloads | Sep 2026 |
+| D4 | **MySQL 8 (InnoDB)** as the transactional store; **OpenSearch** for keyword + vector search; **ClickHouse** for analytics; **Redis** for cache/queues; S3-compatible object storage + CDN | Same operational family as Katon360 Classroom (MySQL/Laravel); brief section 33 separates transactional, search, analytics, video and AI workloads | Sep 2026 |
 | D5 | IDs: `BIGINT` internal keys + **ULID `public_id`** on every object that appears in a URL or API | Internal joins stay fast; public IDs don't leak counts and survive regional sharding | Sep 2026 |
 | D6 | Mastery model: evidence-weighted **Bayesian knowledge tracing** per skill, with four visible states **Exposed → Understood → Applied → Verified** | Brief section 5: distinguish "I watched it" / "I understand it" / "I can apply it" | Sep 2026 |
 | D7 | Credentials are **Open Badges 3.0 / W3C Verifiable Credentials**, signed, each with a public verification URL | Brief section 10: verifiable evidence; portable, standards-based | Sep 2026 |
-| D8 | Learning standards: **xAPI/cmi5** activity records, **SCORM 1.2/2004 import**, **LTI 1.3** (both directions), **QTI 3** item exchange, **CASE** competency frameworks, **OneRoster** for school/SIS sync | Interoperability with institutions; ClassProject is already SCORM-conformant | Sep 2026 |
+| D8 | Learning standards: **xAPI/cmi5** activity records, **SCORM 1.2/2004 import**, **LTI 1.3** (both directions), **QTI 3** item exchange, **CASE** competency frameworks, **OneRoster** for school/SIS sync | Interoperability with institutions; Katon360 Classroom is already SCORM-conformant | Sep 2026 |
 | D9 | AI through a **provider-agnostic gateway** (Laravel AI SDK) — default Claude models by tier, with failover; embeddings via a dedicated embedding model | Brief section 36/section 45: citations, audit, no lock-in | Sep 2026 |
 | D10 | Payments are **provider-agnostic** (Paystack/Flutterwave for African mobile money and cards, Stripe elsewhere) with **country price books** (purchasing-power pricing) | Brief section 17/section 40: don't assume a credit card; no single-country dependency | Sep 2026 |
 | D11 | **Offline-first PWA before native apps**; native Android (Expo/React Native) in Phase 6 | Cheapest route to low-end Android + offline; one codebase with the web | Sep 2026 |
-| D12 | **Learners under 18 are supported** (ClassProject students are 11–19) with age-aware defaults, guardian consent and no public profile by default | The ClassProject link sends teenagers here | Sep 2026 |
-| D13 | ClassProject → Open recommendations send **subject codes and level only, never student identity** | Minors' privacy; ClassProject stays the system of record for school data | Sep 2026 |
+| D12 | **Learners under 18 are supported** (Katon360 Classroom students are 11–19) with age-aware defaults, guardian consent and no public profile by default | The Katon360 Classroom link sends teenagers here | Sep 2026 |
+| D13 | Katon360 Classroom → Open recommendations send **subject codes and level only, never student identity** | Minors' privacy; Katon360 Classroom stays the system of record for school data | Sep 2026 |
 
 ---
 
@@ -69,7 +69,7 @@ Decisions already taken. Change one only by adding a new row that supersedes it.
 
 ## 1.1 Vision
 
-ClassProject Open is a **global learning operating system**. The primary object is not the course — it is the **learner outcome**:
+Katon360 Classroom Open is a **global learning operating system**. The primary object is not the course — it is the **learner outcome**:
 
 > "I want to become a data analyst." · "I want to learn artificial intelligence." · "I want to pass WASSCE Elective Mathematics." · "I need to master Python."
 
@@ -140,7 +140,7 @@ MAU and time-on-platform are tracked but are **never** targets.
 | **LinkedIn Learning** | Skills tied to jobs | Shallow videos; completion badges only |
 | **Moodle/Canvas (LMS)** | Institutional control, standards | Built for teachers administering courses, not for learners pursuing outcomes |
 
-**Our wedge:** outcome-first learning with a live competency graph, evidence-based credentials, and first-class support for low-bandwidth, mobile-money, multilingual learners — starting in West Africa (the ClassProject base), then global.
+**Our wedge:** outcome-first learning with a live competency graph, evidence-based credentials, and first-class support for low-bandwidth, mobile-money, multilingual learners — starting in West Africa (the Katon360 Classroom base), then global.
 
 ---
 
@@ -148,7 +148,7 @@ MAU and time-on-platform are tracked but are **never** targets.
 
 | Persona | Who | Goals | Constraints | Key features |
 |---|---|---|---|---|
-| **Ama, 16 — secondary student** (arrives from ClassProject) | SHS 2 General Science, Kumasi | Understand Elective Maths, prepare for WASSCE, explore coding | Shared Android phone, prepaid data, school hours; under 18 | Subject-matched recommendations, offline lessons, practice with hints, guardian-consented account, no public profile |
+| **Ama, 16 — secondary student** (arrives from Katon360 Classroom) | SHS 2 General Science, Kumasi | Understand Elective Maths, prepare for WASSCE, explore coding | Shared Android phone, prepaid data, school hours; under 18 | Subject-matched recommendations, offline lessons, practice with hints, guardian-consented account, no public profile |
 | **Kwesi, 24 — career switcher** | Graduate working in retail, Accra | "Become a data analyst" in 6 months | 5 h/week, evenings, pays by MoMo | Goal-based path, diagnostic, planner, projects, portfolio, verified credential, regional pricing |
 | **Priya, 34 — upskilling professional** | Engineer, Bangalore | Master cloud architecture for promotion | Busy; wants to test out of known material | Diagnostic skip, advanced challenges, industry credential |
 | **Dr. Mensah — university instructor** | Lecturer, KNUST | Publish a course, reuse materials, see where students struggle | Limited time for authoring | AI studio (human-reviewed), item bank, analytics, live sessions |
@@ -186,13 +186,13 @@ flowchart LR
 
 The learner never reaches *"I finished the course. Now what?"* — the **next competency** card (FR-LP-3) always proposes what comes next, with its reason.
 
-## 4.2 Journey — ClassProject student discovers Open (the link, section 25)
+## 4.2 Journey — Katon360 Classroom student discovers Open (the link, section 25)
 
-1. Ama opens her ClassProject dashboard. A card **"Go further with ClassProject Open"** shows 3 courses matched to her subjects, each saying why: *"Matches Elective Mathematics — quadratic functions"*.
-2. She taps one → ClassProject shows a preview (outline, level, duration, free, data size) → **Open on ClassProject Open**.
-3. Open's course page loads with `?ref=classproject&subject=EMATH`. She can preview lessons without an account.
+1. Ama opens her Katon360 Classroom dashboard. A card **"Go further with Katon360 Classroom Open"** shows 3 courses matched to her subjects, each saying why: *"Matches Elective Mathematics — quadratic functions"*.
+2. She taps one → Katon360 Classroom shows a preview (outline, level, duration, free, data size) → **Open on Katon360 Classroom Open**.
+3. Open's course page loads with `?ref=katon360-classroom&subject=EMATH`. She can preview lessons without an account.
 4. To save progress she signs up. Because she's 16, Open asks for a **guardian's phone or email** for consent (Section 6.1.4); until consent arrives she has a limited, private account.
-5. Her Open learning never flows back into ClassProject grades (decision D13) — the two records stay separate unless a future, consented integration is added (Section 26).
+5. Her Open learning never flows back into Katon360 Classroom grades (decision D13) — the two records stay separate unless a future, consented integration is added (Section 26).
 
 ## 4.3 Journey — career switcher
 
@@ -223,7 +223,7 @@ L&D lead imports a competency framework (CASE) → creates a private academy wit
 /instructors/:slug      Instructor profile
 /p/:handle              Public portfolio (learner-controlled)
 /verify/:credentialId   Credential verification
-/partners/classproject  Landing for arrivals from ClassProject
+/partners/katon360-classroom  Landing for arrivals from Katon360 Classroom
 ```
 
 ## 5.2 Learner app
@@ -245,7 +245,7 @@ Downloads (offline)    Notifications                    Settings (privacy, AI, d
 | **Mentor** | Assigned learners · Feedback queue · Sessions · Progress |
 | **Institution / Organisation admin** | Users & groups · Instructors · Courses & paths · Cohorts · Competency frameworks · Credentials · Analytics · Integrations (SSO, LTI, SIS) · Branding & domain · Billing |
 | **Reviewer** (content quality) | Review queue · Quality flags · Decisions |
-| **Platform super admin** | Tenants · Users · Content & moderation · Marketplace & payouts · Revenue · AI usage & cost · Security · System health · Partner integrations (incl. ClassProject) · Settings |
+| **Platform super admin** | Tenants · Users · Content & moderation · Marketplace & payouts · Revenue · AI usage & cost · Security · System health · Partner integrations (incl. Katon360 Classroom) · Settings |
 
 ---
 
@@ -312,7 +312,7 @@ Requirement IDs (`FR-<area>-<n>`) are stable and referenced by the backlog (Sect
 | FR-VP-1 | Adaptive streaming (HLS) with 144p–1080p renditions and an **audio-only** mode; starts at the lowest bitrate on slow networks | P1 |
 | FR-VP-2 | Captions (auto-generated, human-reviewed), multi-language subtitles, full transcript with click-to-seek and search-in-video | P1 (captions + transcript) → P6 (translation) |
 | FR-VP-3 | Chapters, bookmarks, time-stamped private notes, playback speed, picture-in-picture, resume position across devices | P1 |
-| FR-VP-4 | **In-video questions** placed by instructors at timestamps; answers are evidence for the competency graph. Several per video, each **required** or optional; the video pauses at each, and a forward seek stops at the first required question not yet answered (going back is always free). The same applies to recorded lectures from YouTube. Same rules as ClassProject's interactive video (cp spec section 26.3). Instructors place, change and remove them in the **Studio** (section 6.22): a draft per video, previewed in the lesson, then published; learners only get the published version | P2 |
+| FR-VP-4 | **In-video questions** placed by instructors at timestamps; answers are evidence for the competency graph. Several per video, each **required** or optional; the video pauses at each, and a forward seek stops at the first required question not yet answered (going back is always free). The same applies to recorded lectures from YouTube. Same rules as Katon360 Classroom's interactive video (cp spec section 26.3). Instructors place, change and remove them in the **Studio** (section 6.22): a draft per video, previewed in the lesson, then published; learners only get the published version | P2 |
 | FR-VP-5 | Time-stamped public comments (moderated) | P4 |
 | FR-VP-6 | AI summary of each video (human-reviewed before learners see it) | P2 |
 | FR-VP-7 | Download for offline (Section 6.19) with data-size shown before download | P1 |
@@ -385,8 +385,8 @@ Requirement IDs (`FR-<area>-<n>`) are stable and referenced by the backlog (Sect
 | ID | Requirement | Phase |
 |---|---|---|
 | FR-PF-1 | Portfolio shows projects, skills and competency levels, credentials, badges, assessment highlights, evidence files, publications, research, presentations, capstones | P3 |
-| FR-PF-2 | Public URL `open.classproject.com/p/<handle>`; each item's visibility is learner-controlled; under-18 portfolios are never public | P3 |
-| FR-PF-3 | **Verifiable**: every project/credential shows "Verified by ClassProject Open" with evidence links; employers verify without an account | P3 |
+| FR-PF-2 | Public URL `open.katon360classroom.com/p/<handle>`; each item's visibility is learner-controlled; under-18 portfolios are never public | P3 |
+| FR-PF-3 | **Verifiable**: every project/credential shows "Verified by Katon360 Classroom Open" with evidence links; employers verify without an account | P3 |
 | FR-PF-4 | Integrations: GitHub (repos, commits), Behance/Dribbble links, ORCID for publications | P3 → P7 |
 | FR-PF-5 | Export portfolio as PDF, JSON-LD and a static website bundle | P3 |
 
@@ -515,9 +515,9 @@ Dashboards per role as listed in section 5.3. Super admin additionally sees **AI
 | FR-AM-3 | **Moderation overview:** versions waiting for review, open quality flags, open safeguarding escalations, learner questions waiting for a mentor, reported posts | P1 (built in the P0 prototype) |
 | FR-AM-4 | **Instructor verification** (FR-MK-2) with the applicant's checks; rejecting needs a reason, which is shown to the applicant (`instructor_profiles.verification_note`) | P1 (built in the P0 prototype) |
 
-## 6.27 ClassProject partner link
+## 6.27 Katon360 Classroom partner link
 
-See **section 25** — the full requirement set for recommendations to ClassProject students.
+See **section 25** — the full requirement set for recommendations to Katon360 Classroom students.
 
 ---
 
@@ -557,7 +557,7 @@ WCAG 2.2 AA as a **release gate** (automated axe checks in CI + manual screen-re
 
 ## 7.5 Localisation (brief section 17)
 
-- UI strings in ICU MessageFormat. Launch languages: **English, French, Portuguese and Spanish** (brought forward from P6 so Open matches ClassProject, whose interface already has all four). Then **Twi, Ewe, Hausa, Swahili, Arabic (RTL) and Hindi**.
+- UI strings in ICU MessageFormat. Launch languages: **English, French, Portuguese and Spanish** (brought forward from P6 so Open matches Katon360 Classroom, whose interface already has all four). Then **Twi, Ewe, Hausa, Swahili, Arabic (RTL) and Hindi**.
 - A language button (translate icon plus the language code) sits in the header of every page. The menu names each language in that language. The choice applies at once and sets the page's `lang` attribute. It is stored as `users.locale` for signed-in learners and per browser for visitors. It is independent of the languages a learner studies in (`learner_languages`) and a course's own languages (`course_languages`).
 - **Translated:** everything the platform itself writes, including mastery states, levels, dates and relative times.
 - **Course content in the learner's language:** course, lesson, skill, career and project text, practice questions, video transcripts and readings. In production this is translated per course version (`course_languages`, reviewed by the instructor). The interface picks the version in the learner's language and falls back to the course's primary language.
@@ -565,7 +565,7 @@ WCAG 2.2 AA as a **release gate** (automated axe checks in CI + manual screen-re
   - people's and institutions' names;
   - learners' own posts, notes and project work;
   - code (SQL, Python and spreadsheet formulas stay as typed, though comments and printed messages are translated);
-  - brand names (ClassProject, ClassProject Open, WASSCE, BECE).
+  - brand names (Katon360 Classroom, Katon360 Classroom Open, WASSCE, BECE).
 - RTL layouts via logical CSS properties from day one.
 - Locale-aware dates, numbers, currencies; time zones stored as UTC + IANA zone.
 - Regional content, local instructors and local credentials supported through tenant and catalogue metadata.
@@ -593,7 +593,7 @@ flowchart TB
     W[Web PWA - Next.js]
     M[Android/iOS - Expo, Phase 6]
     E[Embeds: LTI 1.3 / widgets]
-    CP[ClassProject - partner]
+    CP[Katon360 Classroom - partner]
   end
   CDN[(CDN + WAF)]
   GW[API gateway: auth, rate limits, versioning]
@@ -660,7 +660,7 @@ Each module owns its tables (grouped by section in `database/schema.sql`, sectio
 
 | Layer | Choice | Notes |
 |---|---|---|
-| Web | **Next.js (App Router) + React + TypeScript + Tailwind**, PWA with service worker | Same family as ClassProject; RSC for fast first paint on slow devices |
+| Web | **Next.js (App Router) + React + TypeScript + Tailwind**, PWA with service worker | Same family as Katon360 Classroom; RSC for fast first paint on slow devices |
 | Mobile | PWA (P1–P5), **Expo/React Native** Android-first (P6) | Shared API client & design tokens |
 | API | **Laravel 12** (PHP 8.4), Octane (RoadRunner/FrankenPHP) for throughput | Modules under `app/Modules/*` |
 | Auth | OAuth 2.1 / OIDC server (Laravel Passport), passkeys, SAML bridge | Tenant-aware tokens |
@@ -671,7 +671,7 @@ Each module owns its tables (grouped by section in `database/schema.sql`, sectio
 | Analytics | **ClickHouse**; dbt for models; Metabase/Superset for internal BI | xAPI statements land here too |
 | Object storage | S3-compatible (AWS S3 / Cloudflare R2) | Signed URLs only |
 | Video | Managed pipeline (Mux or Cloudflare Stream) at launch; self-managed FFmpeg→HLS/CMAF + CDN when cost justifies | 13 |
-| Live | **LiveKit** (same as ClassProject) with egress for recording + transcription | 13.3 |
+| Live | **LiveKit** (same as Katon360 Classroom) with egress for recording + transcription | 13.3 |
 | AI | Laravel AI SDK gateway; Claude models by tier; embeddings via Voyage (multilingual) | 12 |
 | Infra | Terraform, Kubernetes (EKS/GKE) or Laravel Cloud for early phases; GitHub Actions CI/CD; feature flags (Laravel Pennant) | |
 | Observability | OpenTelemetry → Grafana (Tempo, Loki, Mimir), Sentry for errors, synthetic checks from African and global PoPs | |
@@ -729,7 +729,7 @@ erDiagram
 | **Framework** | A named, versioned competency framework (platform, national curriculum, industry, employer). Importable via CASE. |
 | **Competency** | A capability in a framework (e.g. "Analyse data with SQL"), composed of skills, with proficiency levels. |
 | **Skill** | The atomic unit of the competency graph (e.g. "Write SQL joins"). Has prerequisites (a DAG). |
-| **Objective** | A course-level learning objective, written by the instructor, mapped to skills. Replaces ClassProject's "learning outcomes/indicators" at this scale. |
+| **Objective** | A course-level learning objective, written by the instructor, mapped to skills. Replaces Katon360 Classroom's "learning outcomes/indicators" at this scale. |
 | **Concept** | A named idea taught in a lesson; used for search, spaced review and "where this fits". |
 | **Activity** | Any learner-facing unit (video, practice, lab…). Maps to objectives. |
 | **Evidence** | A dated, sourced observation about a learner's skill (item response, project rubric score, peer review, instructor rating). |
@@ -791,7 +791,7 @@ The full DDL is in **[`database/schema.sql`](database/schema.sql)**; the README 
 
 ## 11.3 Tenancy
 
-Every tenant-owned row has `tenant_id`. The **public platform is tenant #1** ("ClassProject Open public"); institutions and organisations are further tenants. Global objects (users, the platform skill taxonomy, careers) have no `tenant_id` or allow NULL. Row access is enforced in the repository layer (global scopes) **and** checked by automated tests that attempt cross-tenant reads (Section 17).
+Every tenant-owned row has `tenant_id`. The **public platform is tenant #1** ("Katon360 Classroom Open public"); institutions and organisations are further tenants. Global objects (users, the platform skill taxonomy, careers) have no `tenant_id` or allow NULL. Row access is enforced in the repository layer (global scopes) **and** checked by automated tests that attempt cross-tenant reads (Section 17).
 
 ## 11.4 High-volume tables
 
@@ -898,7 +898,7 @@ Instructor → LiveKit SFU (region nearest the cohort) → learners (WebRTC; aud
             → live transcription stream → captions + translation (P6) → transcript + AI summary after session
 ```
 
-Shared with ClassProject's design choices (LiveKit, screen share with audio, whiteboard, breakouts, attendance by stretches). Recordings become course activities; AI summary and extracted questions are drafts the instructor approves.
+Shared with Katon360 Classroom's design choices (LiveKit, screen share with audio, whiteboard, breakouts, attendance by stretches). Recordings become course activities; AI summary and extracted questions are drafts the instructor approves.
 
 ---
 
@@ -953,7 +953,7 @@ Job skill (market signal) ──maps to──> Skills
 ## 15.2 Seed frameworks
 
 1. **Platform skill taxonomy** (curated; aligned to ESCO/O*NET where possible).
-2. **Ghana SHS curriculum (GES/NaCCA)** subjects and strands — used to match ClassProject subjects (Section 25) and WASSCE prep paths.
+2. **Ghana SHS curriculum (GES/NaCCA)** subjects and strands — used to match Katon360 Classroom subjects (Section 25) and WASSCE prep paths.
 3. Industry frameworks via partnerships (e.g. cloud, data, digital marketing).
 
 ## 15.3 Evidence weights (initial, tunable)
@@ -1040,7 +1040,7 @@ Device heartbeats & xAPI → ingestion endpoint → ClickHouse
 
 ## 19.2 Event taxonomy (examples)
 
-`activity.started/completed`, `video.heartbeat`, `item.responded`, `attempt.submitted`, `mastery.changed`, `review.due/completed`, `project.submitted/reviewed`, `credential.issued`, `recommendation.shown/clicked/dismissed` (with reason code), `tutor.asked/escalated`, `partner.referral` (source=classproject, subject).
+`activity.started/completed`, `video.heartbeat`, `item.responded`, `attempt.submitted`, `mastery.changed`, `review.due/completed`, `project.submitted/reviewed`, `credential.issued`, `recommendation.shown/clicked/dismissed` (with reason code), `tutor.asked/escalated`, `partner.referral` (source=katon360-classroom, subject).
 
 ## 19.3 Dashboards
 
@@ -1084,7 +1084,7 @@ Tokens (colour, type, spacing, radius, motion) shared across web and native; com
 
 # 21. MVP Scope (Phase 1)
 
-**MVP promise:** *A learner anywhere, on a cheap phone, can find a course by skill or goal chip, learn offline, practise, pass an assessment, and earn a verifiable certificate — for free or paying by mobile money — and ClassProject students get subject-matched recommendations.*
+**MVP promise:** *A learner anywhere, on a cheap phone, can find a course by skill or goal chip, learn offline, practise, pass an assessment, and earn a verifiable certificate — for free or paying by mobile money — and Katon360 Classroom students get subject-matched recommendations.*
 
 | In MVP | Out of MVP (later phase) |
 |---|---|
@@ -1102,16 +1102,16 @@ Tokens (colour, type, spacing, radius, motion) shared across web and native; com
 | Admin dashboard: users, courses, review workflow, moderation | Marketplace payouts (P7) |
 | Payments: free, one-time purchase, certificate fee; Paystack (MoMo, cards) + Stripe; country price books | Subscriptions (P2), scholarships (P2) |
 | Notifications: in-app, email, SMS digest | WhatsApp, push (P2) |
-| **Partner API for ClassProject recommendations** (Section 25) | ClassProject SSO (future, section 26) |
+| **Partner API for Katon360 Classroom recommendations** (Section 25) | Katon360 Classroom SSO (future, section 26) |
 | English, French, Portuguese and Spanish UI | More languages (P6) |
 
-**MVP catalogue target:** 60 courses — 30 aligned to Ghana SHS subjects (for the ClassProject link), 30 career-starter courses (digital skills, data, business).
+**MVP catalogue target:** 60 courses — 30 aligned to Ghana SHS subjects (for the Katon360 Classroom link), 30 career-starter courses (digital skills, data, business).
 
 ---
 
 ## 21.1 Clickable prototype (P0)
 
-The prototype is a Next.js app on mock data at the root of the repo, like the ClassProject prototype. It exists so the product can be tried before it's built. Run it with `npm run dev` on port 3001. The README has the demo script and a map from each screen to the requirements above.
+The prototype is a Next.js app on mock data at the root of the repo, like the Katon360 Classroom prototype. It exists so the product can be tried before it's built. Run it with `npm run dev` on port 3001. The README has the demo script and a map from each screen to the requirements above.
 
 **What it shows**
 - **The first run:** the goal prompt (free text or chips), then an under-18 guardian-consent step, then a diagnostic spread across the goal's skills, then a personal path that skips what the learner already knows.
@@ -1156,8 +1156,8 @@ The prototype is a Next.js app on mock data at the root of the repo, like the Cl
 - **Staff portals**, one per demo account (section 5.3). Course versions, uploads, drafts, flags, questions to mentors, the academy and admin decisions are **shared by every account in the browser**, so each role sees what the others did. **Reset the demo** on the sign-in page starts again.
   - **Content reviewer** (`/reviewer`, Akua Danso): versions waiting, with what changed and the automatic checks; a five-criterion rubric (FR-QA-1) to approve, or a note to send it back; decisions; open flags across courses.
   - **Mentor** (`/mentor`, Esi Ofori): questions from the tutor's "Ask a person" and its safeguarding escalations (safeguarding first, under-18 rules shown); the reply appears in the learner's lesson. Learners with progress and an at-risk mark after 7 quiet days, with a nudge; sessions to book.
-  - **Organisation admin** (`/org`, Selase Agbenyo, fictional Volta Logistics): seats and activity; the skill coverage heat-map by team (FR-OR-4); paths and courses assigned to SSO-backed teams with due dates (FR-OR-3); people and invitations; CASE framework import (FR-OR-2); academy name, `<name>.open.classproject.com` address, brand colour and single sign-on (FR-OR-1).
-  - **Platform super admin** (`/admin`, Yaw Asare): platform figures; tenants with suspend/restore (FR-AM-1); instructor verification (FR-AM-4); the moderation overview (FR-AM-3); AI usage and cost by feature with a budget and per-feature pause (FR-AM-2: pausing the tutor switches it off in every lesson); the ClassProject partner's status; system health; manual payouts (FR-MK-4). The super admin can also open the review queue.
+  - **Organisation admin** (`/org`, Selase Agbenyo, fictional Volta Logistics): seats and activity; the skill coverage heat-map by team (FR-OR-4); paths and courses assigned to SSO-backed teams with due dates (FR-OR-3); people and invitations; CASE framework import (FR-OR-2); academy name, `<name>.open.katon360classroom.com` address, brand colour and single sign-on (FR-OR-1).
+  - **Platform super admin** (`/admin`, Yaw Asare): platform figures; tenants with suspend/restore (FR-AM-1); instructor verification (FR-AM-4); the moderation overview (FR-AM-3); AI usage and cost by feature with a budget and per-feature pause (FR-AM-2: pausing the tutor switches it off in every lesson); the Katon360 Classroom partner's status; system health; manual payouts (FR-MK-4). The super admin can also open the review queue.
 - **Offline and data saver:** simulated.
 - **The partner API:** `GET /api/v1/partner/recommendations` really runs, with the HMAC signature check, the refusal of learner identifiers, and the section 25.4 rules.
 
@@ -1177,7 +1177,7 @@ The prototype is a Next.js app on mock data at the root of the repo, like the Cl
 - Five fully written flagship courses: Spreadsheets That Think, Statistics in Everyday Life, SQL for Data Analysis, Quadratic Functions Made Visual and Python for Beginners.
 - 60 practice items across 20 skills.
 - Two careers (Data Analyst and Software Developer), each with a project.
-- 26 more courses as outlines, using the same slugs as ClassProject's recommendation list.
+- 26 more courses as outlines, using the same slugs as Katon360 Classroom's recommendation list.
 
 **Deliberately simulated**
 - The video files, the LLM, the reviewers and instructor, the signing of credentials, and real offline sync.
@@ -1219,7 +1219,7 @@ Each epic lists its stories; IDs trace to FRs. Later phases are expanded when th
 | **E11 Notifications** | Preferences, in-app, email, SMS digest | FR-NT-1..2 |
 | **E12 Dashboards** | Learner, instructor (basic analytics), admin (users, courses, moderation) | 6.26 |
 | **E13 Discovery (basic)** | Keyword search (OpenSearch), filters, skill and time modes, recommendation reasons | FR-DS-2, FR-DS-4..5 |
-| **E14 Partner API — ClassProject** | API clients + HMAC signing, subject mappings admin, `GET /v1/partner/recommendations`, referral landing + attribution, ClassProject-side cache | 25 |
+| **E14 Partner API — Katon360 Classroom** | API clients + HMAC signing, subject mappings admin, `GET /v1/partner/recommendations`, referral landing + attribution, Katon360 Classroom-side cache | 25 |
 
 ---
 
@@ -1237,36 +1237,36 @@ Written as Given/When/Then; each epic gets the full set when it starts.
 | AC-CR-2 | **Given** an issued certificate, **when** anyone opens `/verify/{code}` without signing in, **then** they see recipient (as the learner allows), issuer, date, skills demonstrated, assessment completed and status. |
 | AC-PY-2 | **Given** a learner in Ghana, **when** they view a premium course, **then** the price is in GHS from the Ghana price book and mobile money is offered first. |
 | AC-TN-1 | **Given** two tenants, **when** any API is called with a tenant-A token for a tenant-B resource ID, **then** the response is 404 and the attempt is logged. (Automated for every endpoint.) |
-| AC-PT-1 | **Given** a valid ClassProject API client, **when** it requests recommendations for `subjects=EMATH,ICT&level=SHS2&country=GH`, **then** it receives ≤ 12 published, free-or-preview courses suitable for 13–17-year-olds, each with a subject-specific reason, in ≤ 500 ms p95, and no learner identifier is required or accepted. |
+| AC-PT-1 | **Given** a valid Katon360 Classroom API client, **when** it requests recommendations for `subjects=EMATH,ICT&level=SHS2&country=GH`, **then** it receives ≤ 12 published, free-or-preview courses suitable for 13–17-year-olds, each with a subject-specific reason, in ≤ 500 ms p95, and no learner identifier is required or accepted. |
 | AC-PT-2 | **Given** a request with a bad or expired HMAC signature, **then** the API returns 401 and records the failure. |
 
 ---
 
-# 25. ClassProject Integration — Subject-Based Recommendations
+# 25. Katon360 Classroom Integration — Subject-Based Recommendations
 
 The **only** link between the two platforms (decision D2). It is deliberately small, one-directional for data, and privacy-preserving.
 
-## 25.1 What students see (in ClassProject)
+## 25.1 What students see (in Katon360 Classroom)
 
-- **Student dashboard** card *"Go further with ClassProject Open"* — up to 3 courses matched to the student's subjects.
+- **Student dashboard** card *"Go further with Katon360 Classroom Open"* — up to 3 courses matched to the student's subjects.
 - **Explore beyond class** page (student menu) — all recommendations, filterable by subject, plus **subject interests**: the student can add subjects they're curious about but don't take (e.g. a General Arts student interested in ICT) or hide subjects.
 - Each recommendation shows: title, provider, level, estimated hours, free/paid, offline-available, and **why** ("Because you take Elective Mathematics", "Because you're interested in ICT").
-- A preview dialog, then **Open on ClassProject Open** (opens the Open course page in a new tab with referral parameters).
+- A preview dialog, then **Open on Katon360 Classroom Open** (opens the Open course page in a new tab with referral parameters).
 - The Super Administrator can switch recommendations off platform-wide.
 
 ## 25.2 Data flow
 
 ```mermaid
 sequenceDiagram
-  participant S as Student (ClassProject)
-  participant CP as ClassProject API
+  participant S as Student (Katon360 Classroom)
+  participant CP as Katon360 Classroom API
   participant O as Open Partner API
   S->>CP: open dashboard / Explore page
   CP->>CP: collect subject codes (enrolled + interests) and level — no identity
   CP->>O: GET /v1/partner/recommendations?subjects=EMATH,ICT&level=SHS2&country=GH&lang=en (HMAC-signed)
   O-->>CP: courses + reason codes (cached 24 h per subject/level/lang)
   CP-->>S: recommendations with "why"
-  S->>O: click → /courses/:slug?ref=classproject&subject=EMATH&level=SHS2
+  S->>O: click → /courses/:slug?ref=katon360-classroom&subject=EMATH&level=SHS2
   O->>O: record partner referral (anonymous until sign-up)
 ```
 
@@ -1276,7 +1276,7 @@ sequenceDiagram
 
 | Param | Example | Notes |
 |---|---|---|
-| `subjects` | `EMATH,ICT,ENG` | ClassProject **catalogue subject codes** (ClassProject spec section 17.1). Stable across schools of one country; ClassProject keeps one catalogue per country, so the same code can mean different subjects in two countries |
+| `subjects` | `EMATH,ICT,ENG` | Katon360 Classroom **catalogue subject codes** (Katon360 Classroom spec section 17.1). Stable across schools of one country; Katon360 Classroom keeps one catalogue per country, so the same code can mean different subjects in two countries |
 | `country` | `GH` | ISO 3166-1 alpha-2 country of the student's school. Optional, default `GH`. The codes in `subjects` are read in this country's catalogue |
 | `level` | `SHS2` | `BASIC1`–`BASIC6`, `JHS1`–`JHS3`, `SHS1`–`SHS3` |
 | `lang` | `en` | UI language |
@@ -1300,8 +1300,8 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
       "price": { "free": true },
       "offline": true,
       "language": "en",
-      "url": "https://open.classproject.com/courses/quadratic-functions-made-visual",
-      "thumbnail_url": "https://open.classproject.com/thumbnails/quadratic-functions-made-visual.svg",
+      "url": "https://open.katon360classroom.com/courses/quadratic-functions-made-visual",
+      "thumbnail_url": "https://open.katon360classroom.com/thumbnails/quadratic-functions-made-visual.svg",
       "subjects": ["EMATH", "MATH"],
       "reason": { "code": "subject_match", "subject": "EMATH", "text": "Matches Elective Mathematics — quadratic functions" }
     }
@@ -1311,7 +1311,7 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 
 ## 25.4 Matching rules (Open side)
 
-1. `partner_subject_mappings` maps (`classproject`, country, subject code, level band) → Open **skills/topics** (built on the Ghana SHS framework, section 15.2). A country with no mappings yet gets an empty list rather than guesses; Ghana is mapped today.
+1. `partner_subject_mappings` maps (`katon360-classroom`, country, subject code, level band) → Open **skills/topics** (built on the Ghana SHS framework, section 15.2). A country with no mappings yet gets an empty list rather than guesses; Ghana is mapped today.
 2. Candidate courses are those **published**, **suitable for 13–17** (`min_age ≤ 13` or flagged *secondary-friendly*), free or with free preview, in the requested language (fallback English).
 3. Rank by: skill overlap with the subject mapping → level fit → curriculum alignment (WASSCE/BECE prep flagged higher) → quality score (mastery rate) → freshness. Diversity: at most 2 courses per subject in the top 6.
 4. Each item returns one **reason code**: `subject_match`, `interest_match`, `exam_prep`, `next_level` (goes beyond the syllabus).
@@ -1321,14 +1321,14 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 - No student identifiers, names, schools or grades are sent (D13). Requests carry only subject codes, level and language.
 - Referral links carry subject and level only; Open attributes referrals anonymously, and links them to an account only if the learner signs up.
 - Sign-up from a referral enforces the under-18 flow (FR-ID-4).
-- ClassProject remains the system of record for school learning; Open learning is not reported back to schools unless a future consented integration is designed (Section 26 Q7).
+- Katon360 Classroom remains the system of record for school learning; Open learning is not reported back to schools unless a future consented integration is designed (Section 26 Q7).
 
 ## 25.6 Operations
 
 - Partner client managed by Open super admin (`api_clients`); secret rotation every 12 months.
-- ClassProject caches responses 24 h per (subjects, level, lang) — at most a few thousand distinct keys nationally.
-- If Open is unreachable, ClassProject shows the last cached list or hides the card; it never blocks the dashboard.
-- Metrics: impressions (ClassProject), clicks and sign-ups (Open `partner_referrals`), later: mastery gained by referred learners (aggregate only).
+- Katon360 Classroom caches responses 24 h per (subjects, level, lang) — at most a few thousand distinct keys nationally.
+- If Open is unreachable, Katon360 Classroom shows the last cached list or hides the card; it never blocks the dashboard.
+- Metrics: impressions (Katon360 Classroom), clicks and sign-ups (Open `partner_referrals`), later: mastery gained by referred learners (aggregate only).
 
 ---
 
@@ -1336,15 +1336,15 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 
 | # | Question | Default if not answered |
 |---|---|---|
-| Q1 | Final product name and domain | Keep *ClassProject Open* / `open.classproject.com` |
+| Q1 | Final product name and domain | Keep *Katon360 Classroom Open* / `open.katon360classroom.com` |
 | Q2 | Launch markets beyond Ghana for P1 | Ghana + Nigeria + Kenya (English), Côte d'Ivoire + Senegal (French) |
 | Q3 | Who produces the first 60 courses (in-house, partner universities, commissioned instructors)? | Mix: 20 in-house SHS-aligned, 20 partner, 20 commissioned |
 | Q4 | Revenue share split for marketplace instructors | 70% instructor / 30% platform on direct sales; 50/50 on subscription pool |
 | Q5 | Is proctoring needed for any P3 credential? | Optional, off by default |
 | Q6 | Minimum age for independent (non-school) accounts | 13 with guardian consent; 18 without |
-| Q7 | Should Open learning ever flow back into ClassProject (e.g. teachers see a student's Open mastery)? | No, until a consent-based design is approved |
+| Q7 | Should Open learning ever flow back into Katon360 Classroom (e.g. teachers see a student's Open mastery)? | No, until a consent-based design is approved |
 | Q8 | Hosting: Laravel Cloud / managed K8s / VPS for P1 | Managed Kubernetes in a single region (Europe-West or Africa (Cape Town) + CDN PoPs in Accra/Lagos) |
-| Q9 | Should ClassProject students get free premium access (sponsored)? | Free courses only; sponsorship as a later programme |
+| Q9 | Should Katon360 Classroom students get free premium access (sponsored)? | Free courses only; sponsorship as a later programme |
 
 ---
 
@@ -1360,7 +1360,7 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 | **LEI** | Learning Effectiveness Index (Section 19.4) |
 | **LTI 1.3** | Standard for embedding tools between LMSs |
 | **OB 3.0 / VC** | Open Badges 3.0 as W3C Verifiable Credentials |
-| **Partner API** | The signed API ClassProject uses for recommendations (Section 25) |
+| **Partner API** | The signed API Katon360 Classroom uses for recommendations (Section 25) |
 | **Price book** | Country-specific price list for a product |
 | **Tenant** | An organisation space (the public platform is tenant #1) |
 
@@ -1371,17 +1371,18 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 | Date | Change | Sections |
 |---|---|---|
 | Sep 2026 | Specification v1 drafted from the master brief: vision, gap analysis, personas, journeys, IA, functional and non-functional requirements, architecture, domain, API, database, AI, video/live, assessment, competency, credential, tenancy, security, analytics, UX, MVP, roadmap, backlog, acceptance criteria | all |
-| Sep 2026 | ClassProject integration: subject-based recommendations via a signed partner API, no student identity shared | section 0.3 D12–D13, section 4.2, section 25 |
+| Sep 2026 | Katon360 Classroom integration: subject-based recommendations via a signed partner API, no student identity shared | section 0.3 D12–D13, section 4.2, section 25 |
 | Sep 2026 | Database schema v1 (`database/schema.sql`) | 11 |
-| Sep 2026 | Clickable prototype (P0) built in `mooc/prototype/`, with ClassProject's recommendation links opening it in development | 0.1, 21.1, 25 |
+| Sep 2026 | Clickable prototype (P0) built in `mooc/prototype/`, with Katon360 Classroom's recommendation links opening it in development | 0.1, 21.1, 25 |
 | Sep 2026 | Course thumbnails: instructor covers (16:9 WebP, 25 KB at most, with alt text) or a generated SVG cover; partner API returns `thumbnail_url` | 6.15 (FR-TR-3), 21.1, 25.3 |
 | Sep 2026 | Interface language switch: English, French, Portuguese, Spanish at launch (Portuguese and Spanish brought forward from P6); authored content is not machine-translated by the interface | 7.5, 21, 21.1 |
 | Sep 2026 | The whole page follows the chosen language: course content (lessons, readings, transcripts, practice, careers, projects) is shown in the learner's language as a translated course version, not only the interface | 7.5, 21.1 |
-| Oct 2026 | Moved out of the ClassProject repository (`cp/mooc/`) into its own repository, **cpopen**: spec, database, prototype, the original brief and a copy of the translation-check script. Nothing about the product changed | 0 |
-| Oct 2026 | Partner API takes `country` (ISO code, default `GH`) because ClassProject now keeps one programme and subject catalogue per country; subject mappings are per country, and an unmapped country gets an empty list | 25.2, 25.3, 25.4, 23 (AC-PT-1) |
+| Oct 2026 | Moved out of the Katon360 Classroom repository (`cp/mooc/`) into its own repository, **cpopen**: spec, database, prototype, the original brief and a copy of the translation-check script. Nothing about the product changed | 0 |
+| Oct 2026 | Partner API takes `country` (ISO code, default `GH`) because Katon360 Classroom now keeps one programme and subject catalogue per country; subject mappings are per country, and an unmapped country gets an empty list | 25.2, 25.3, 25.4, 23 (AC-PT-1) |
 | Oct 2026 | Lesson player plays recorded YouTube lectures in-app (`Activity.lecture`, privacy-enhanced domain, referrer kept so YouTube allows playback) | 21.1, 6.6 |
 | Oct 2026 | In-video questions (FR-VP-4): several per video, required or optional, markers on the seek bar and no seeking past an unanswered required question; recorded YouTube lectures get checkpoint questions through the YouTube player API, recorded as `video_question` evidence. Schema: `activity_lectures`; `video_questions` can sit on a lecture and gains `position` | 6.6, 21.1 |
 | Oct 2026 | Studio: in-video question editor, FR-ST-5 (place items from the item bank at moments in a lesson video or recorded lecture, required/optional, draft, preview, publish). Schema: none, since drafts and published questions are `video_questions` rows on a draft or published `course_versions` row | 6.6, 6.22, 21.1 |
 | Oct 2026 | Studio completed: the instructor's course list, version publishing through review (FR-ST-6: pre-publish gates incl. placeholder lessons and blocking flags, change notes, safe-to-migrate, reviewer decision, version history, course page shows the live version), course analytics (FR-ST-7), labelled drafts and flags with provenance, learners kept out of `/studio`; public instructor profile at `/instructors/:slug`. Schema: none, since this maps to `course_versions` (`change_notes`, `safe_to_migrate`, `status`), `course_reviews`, `ai_drafts` (`reviewed_by`, `reviewed_at`), `quality_flags` (`resolved_at`), `item_statistics` and `instructor_profiles` + `users.handle` | 0.1, 6.22, 21.1 |
 | Oct 2026 | Staff portals: demo accounts for a content reviewer (review queue with rubric scores), a mentor (help-request queue with safeguarding first, replies shown in the lesson, at-risk learners, sessions), an organisation admin (private academy: heat-map, assignments, invitations, frameworks, branding, SSO) and a platform super admin (tenants, instructor verification, moderation, AI usage with budget and per-feature pause, partner, health, payouts); `/studio/upload` for lesson videos with caption review, source documents and QTI packages. FR-AM-1..4 added; FR-AI-6 now stores the reply. Schema: `help_requests.response`, `responded_by`, `responded_at`; `instructor_profiles.verification_note` (296 foreign keys) | 0.1, 6.8, 6.26, 21.1 |
-| Oct 2026 | The prototype moved from `prototype/` to the root of the repo, like ClassProject's, so Vercel builds it with no Root Directory setting. Its README merged into the root README. Nothing about the product changed | 0.1, 21.1 |
+| Oct 2026 | The prototype moved from `prototype/` to the root of the repo, like Katon360 Classroom's, so Vercel builds it with no Root Directory setting. Its README merged into the root README. Nothing about the product changed | 0.1, 21.1 |
+| Dec 2026 | The platform is renamed from *ClassProject Open* to **Katon360 Classroom Open**, along with Katon360 Classroom itself (it was *ClassProject*). The domain `open.katon360classroom.com` is a placeholder until one is chosen (Q1). Old partner links (`?ref=classproject`, `/partners/classproject`) keep working. The partner API's key and its `PARTNER_CLASSPROJECT_SECRET` setting keep their names, so nothing needs changing where Open is hosted | 0.1, 25, 26 |

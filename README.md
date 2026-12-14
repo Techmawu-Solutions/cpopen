@@ -1,17 +1,17 @@
-# ClassProject Open: global MOOC platform
+# Katon360 Classroom Open: global MOOC platform
 
-**Start here.** This repository (`cpopen`) holds everything about **ClassProject Open** (working name), the next-generation global MOOC platform.
+**Start here.** This repository (`cpopen`) holds everything about **Katon360 Classroom Open** (working name), the next-generation global MOOC platform.
 
-It is a **separate platform** from ClassProject, the school LMS in the [cp repository](https://github.com/Techmawu-Solutions/cp) (local folder `D:/xampp/htdocs/cp`): its own product, database and codebase. Until October 2026 it lived in cp's `mooc/` folder. The two are linked in one small way: ClassProject recommends Open courses to its students based on their subjects.
+It is a **separate platform** from Katon360 Classroom, the school LMS in the [cp repository](https://github.com/Techmawu-Solutions/cp) (local folder `D:/xampp/htdocs/cp`): its own product, database and codebase. Until October 2026 it lived in cp's `mooc/` folder. The two are linked in one small way: Katon360 Classroom recommends Open courses to its students based on their subjects.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| [`ClassProject Open — Product Specification.md`](ClassProject%20Open%20—%20Product%20Specification.md) | **The source of truth.** The product requirements and architecture: all 25 deliverables the brief asks for, a decision log, the MVP, the roadmap, the backlog, acceptance criteria and the ClassProject integration. **Read section 0 first.** |
+| [`Katon360 Classroom Open — Product Specification.md`](Katon360%20Classroom%20Open%20—%20Product%20Specification.md) | **The source of truth.** The product requirements and architecture: all 25 deliverables the brief asks for, a decision log, the MVP, the roadmap, the backlog, acceptance criteria and the Katon360 Classroom integration. **Read section 0 first.** |
 | [`database/schema.sql`](database/schema.sql) | Open's own MySQL 8 schema (146 tables), verified by loading it |
-| [`database/README.md`](database/README.md) | How the schema is organised, its conventions, the ClassProject link tables, and what lives outside MySQL |
-| `app/`, `components/`, `lib/` | **The clickable prototype** (phase P0), a Next.js app at the root of the repo, like ClassProject's. How to run it, the demo accounts and the demo scripts are below |
+| [`database/README.md`](database/README.md) | How the schema is organised, its conventions, the Katon360 Classroom link tables, and what lives outside MySQL |
+| `app/`, `components/`, `lib/` | **The clickable prototype** (phase P0), a Next.js app at the root of the repo, like Katon360 Classroom's. How to run it, the demo accounts and the demo scripts are below |
 | [`scripts/i18n-extract.mjs`](scripts/i18n-extract.mjs) | Lists interface text without a French, Portuguese or Spanish translation |
 | [`Master Prompt — Next-Generation Global MOOC Platform.md`](Master%20Prompt%20—%20Next-Generation%20Global%20MOOC%20Platform.md) | The original brief this work answers (kept unchanged apart from a pointer at the top) |
 
@@ -19,14 +19,14 @@ It is a **separate platform** from ClassProject, the school LMS in the [cp repos
 
 - ✅ The specification v1 is written. It **needs product-owner validation**: see spec section 26 for the open questions and section 21 for the MVP scope.
 - ✅ The database schema v1 is written and loads cleanly.
-- ✅ The ClassProject side of the link is built as a prototype: ClassProject spec section 49.2; code in the cp repo's `lib/mooc.ts` and `components/student/mooc-recommendations.tsx`. It uses a mock Open catalogue until Open's partner API exists.
-- ✅ The **clickable prototype** (phase P0) is built at the root of this repo. It is a Next.js app on mock data with eight demo accounts: three learners, plus an instructor, a content reviewer, a mentor, an organisation admin and a platform super admin, each with their own portal. Its partner API really runs. In development, ClassProject's recommendation links open it.
+- ✅ The Katon360 Classroom side of the link is built as a prototype: Katon360 Classroom spec section 49.2; code in the cp repo's `lib/mooc.ts` and `components/student/mooc-recommendations.tsx`. It uses a mock Open catalogue until Open's partner API exists.
+- ✅ The **clickable prototype** (phase P0) is built at the root of this repo. It is a Next.js app on mock data with eight demo accounts: three learners, plus an instructor, a content reviewer, a mentor, an organisation admin and a platform super admin, each with their own portal. Its partner API really runs. In development, Katon360 Classroom's recommendation links open it.
 - ✅ **In-video questions** (spec FR-VP-4): several per video, required or optional, on the lesson video and on recorded YouTube lectures, with no seeking past an unanswered required one. Instructors edit them in the **Studio** (FR-ST-5): draft, preview in the lesson, publish.
 - ⏸ **No production code yet, on purpose.** The prototype is how the product owner validates the spec before Phase 1.
 
 ## The prototype
 
-It exists to validate the product before real development starts (spec section 22, phase P0). It's built like the ClassProject prototype:
+It exists to validate the product before real development starts (spec section 22, phase P0). It's built like the Katon360 Classroom prototype:
 - **Stack:** Next.js 16, React 19, Tailwind v4, and shadcn components on Base UI.
 - **Data:** mock data, with each browser's state saved in `localStorage`.
 - **Backend:** none, apart from one real API route (the partner API).
@@ -39,9 +39,9 @@ npm run dev        # http://localhost:3001
 npm run build      # production build (what Vercel runs)
 ```
 
-It runs on **port 3001**, so it can sit beside ClassProject (port 3000). In development, ClassProject's **Explore Beyond Class** links open this prototype, which makes the link between the two platforms clickable end to end.
+It runs on **port 3001**, so it can sit beside Katon360 Classroom (port 3000). In development, Katon360 Classroom's **Explore Beyond Class** links open this prototype, which makes the link between the two platforms clickable end to end.
 
-**Deploy:** import the [cpopen repository](https://github.com/Techmawu-Solutions/cpopen) in Vercel and leave **Root Directory** empty (the repo root). No environment variables are needed; `PARTNER_CLASSPROJECT_SECRET` is optional (see the partner API below). Then set `NEXT_PUBLIC_MOOC_URL` in the ClassProject project to the new URL.
+**Deploy:** import the [cpopen repository](https://github.com/Techmawu-Solutions/cpopen) in Vercel and leave **Root Directory** empty (the repo root). No environment variables are needed; `PARTNER_CLASSPROJECT_SECRET` is optional (see the partner API below). Then set `NEXT_PUBLIC_MOOC_URL` in the Katon360 Classroom project to the new URL.
 
 **Languages:** to list interface text that has no translation yet, run `node scripts/i18n-extract.mjs . --missing`.
 
@@ -50,13 +50,13 @@ It runs on **port 3001**, so it can sit beside ClassProject (port 3000). In deve
 | Persona | Shows |
 |---|---|
 | **Kwesi Mensah, 24**: career switcher | Five weeks into a Data Analyst path, with spreadsheet skills verified, SQL in progress, a capstone project started, 5 reviews due and one certificate |
-| **Ama Boateng, 16**: from ClassProject | Under-18 rules (guardian consent pending, private account, safety mode for the tutor), data saver on, and a course reached through a ClassProject referral |
+| **Ama Boateng, 16**: from Katon360 Classroom | Under-18 rules (guardian consent pending, private account, safety mode for the tutor), data saver on, and a course reached through a Katon360 Classroom referral |
 | **New learner** | The full first run: goal prompt → about you (including the under-18 consent step) → diagnostic → personal path |
 | **Dr. Kwame Mensah**: instructor | Instructor studio: his courses, adding videos and documents, the coverage gate, AI drafts awaiting approval, publishing a new version through review, in-video questions, analytics and quality flags; his public profile |
 | **Akua Danso**: content reviewer | Review queue: new course versions with what changed and the automatic checks, scored on a rubric, then approved or sent back |
 | **Esi Ofori**: mentor | Learners' questions and the tutor's safeguarding escalations, answered so the learner sees the reply in the lesson; learners at risk; sessions |
 | **Selase Agbenyo**: organisation admin | Volta Logistics' private academy (a fictional company): skill heat-map by team, assigned paths, invitations, frameworks, branding and single sign-on |
-| **Yaw Asare**: platform super admin | Tenants, instructor verification, moderation, AI usage and cost with a per-feature pause, the ClassProject partner, system health and payouts |
+| **Yaw Asare**: platform super admin | Tenants, instructor verification, moderation, AI usage and cost with a per-feature pause, the Katon360 Classroom partner, system health and payouts |
 
 Course versions, uploads, drafts, flags, questions to mentors, the academy and admin decisions are shared by all accounts in the browser, so each role sees what the others did. **Reset the demo** on the sign-in page starts again.
 
@@ -81,7 +81,7 @@ Course versions, uploads, drafts, flags, questions to mentors, the academy and a
 11. Open **SQL for Data Analysis → SELECT: choosing columns**, or **Python for Beginners** lesson 1: under the lesson video, a **Recorded lecture** from YouTube plays inside Open, with **checkpoint questions**. Drag its seek bar past 5:00 and it stops at the required checkpoint; the next one can be skipped. Answers count towards the skill on the skill map. The lesson video's own seek bar shows its question as a marker, and can't be dragged past it either.
 12. The translate button (**EN**) in the header switches the interface to French, Portuguese or Spanish straight away, including dates ("il y a 2 heures") and the course content itself: lessons, readings, transcripts and practice.
 
-**Ama:** see the guardian banner, then open `/courses/calculus-first-steps?ref=classproject&subject=EMATH&level=SHS2` for the referral welcome. The portfolio can't be made public. In the tutor, a worrying message is escalated to a person.
+**Ama:** see the guardian banner, then open `/courses/calculus-first-steps?ref=katon360-classroom&subject=EMATH&level=SHS2` for the referral welcome. The portfolio can't be made public. In the tutor, a worrying message is escalated to a person.
 
 **New learner:** type *"I want to become a data analyst in 6 months"*. The six months becomes the plan's deadline. Give a birth year that makes you 15 or 16, answer the quick check, and see what gets skipped.
 
@@ -96,7 +96,7 @@ Course versions, uploads, drafts, flags, questions to mentors, the academy and a
 6. As **Selase Agbenyo**, assign *Statistics in Everyday Life* to Customer service and invite someone.
 7. As **Yaw Asare**, **Pause** the tutor under AI usage; as Kwesi, the tutor panel says it's paused. Verify an instructor and mark a payout paid.
 
-**Signed out:** `/`, `/explore` (all 7 modes, including *"two weeks to learn Python for data analysis"* in Search), `/careers/data-analyst`, `/partners/classproject`, and `/verify/SAMP-LE26-OPEN`.
+**Signed out:** `/`, `/explore` (all 7 modes, including *"two weeks to learn Python for data analysis"* in Search), `/careers/data-analyst`, `/partners/katon360-classroom`, and `/verify/SAMP-LE26-OPEN`.
 
 ## The partner API: real, and signed
 
@@ -129,7 +129,7 @@ Course versions, uploads, drafts, flags, questions to mentors, the academy and a
 
 ```
 app/(public)     /, sign-in, start (onboarding), explore, courses/[slug], learn/[slug]/[activityId],
-                 careers/[id], instructors/[slug], verify/[code], p/[handle], partners/classproject
+                 careers/[id], instructors/[slug], verify/[code], p/[handle], partners/katon360-classroom
 app/(learner)    home (Today), path, skills, review, projects/[id], portfolio, credentials, settings, studio,
                  studio/upload, reviewer, mentor, org, admin (staff portals)
 app/api/v1/partner/recommendations   the signed partner API
@@ -169,17 +169,17 @@ lib/i18n         interface language: fr/pt/es dictionaries and the runtime trans
 
 Paste something like:
 
-> In the cpopen repo (`D:/xampp/htdocs/cpopen`), read `README.md`, then section 0 and the Change Log of `ClassProject Open — Product Specification.md`. Continue from section 0.1 "Next step". Keep the spec, `database/schema.sql` and `database/README.md` in step with every change, and reload the schema into an empty MySQL/MariaDB database to check it.
+> In the cpopen repo (`D:/xampp/htdocs/cpopen`), read `README.md`, then section 0 and the Change Log of `Katon360 Classroom Open — Product Specification.md`. Continue from section 0.1 "Next step". Keep the spec, `database/schema.sql` and `database/README.md` in step with every change, and reload the schema into an empty MySQL/MariaDB database to check it.
 
 ## Working rules
 
 1. **Spec first:** every new requirement goes into the spec: the right section, section 0.1 status, and a Change Log row.
 2. **Schema in step:** a change to stored data updates `database/schema.sql` and `database/README.md` together, and is then reload-tested.
-3. **Separate platforms:** Open never reads ClassProject's database, and ClassProject never reads Open's. They talk only through the signed partner API (spec section 25).
-4. **Changes on both sides:** a change to the ClassProject ↔ Open link updates **both** specs: this one (Section 25) and ClassProject's (Section 49.2).
+3. **Separate platforms:** Open never reads Katon360 Classroom's database, and Katon360 Classroom never reads Open's. They talk only through the signed partner API (spec section 25).
+4. **Changes on both sides:** a change to the Katon360 Classroom ↔ Open link updates **both** specs: this one (Section 25) and Katon360 Classroom's (Section 49.2).
 5. **Stable numbering:** spec sections keep their numbers. Add sub-sections instead of renumbering.
 6. **Prototype in step:** while in phase P0, a requirement that changes what learners, instructors or admins see is also added to the prototype, and listed in this README's table that maps screens to requirements.
 
 ## When code starts
 
-The prototype (this repo's Next.js app) is for validation, not the production codebase. The planned production layout (spec section 8.3) is `open-api/` (a Laravel 12 modular monolith) and `open-web/` (a Next.js PWA), most likely in their own repository. When that happens, leave a pointer here and in ClassProject's spec.
+The prototype (this repo's Next.js app) is for validation, not the production codebase. The planned production layout (spec section 8.3) is `open-api/` (a Laravel 12 modular monolith) and `open-web/` (a Next.js PWA), most likely in their own repository. When that happens, leave a pointer here and in Katon360 Classroom's spec.

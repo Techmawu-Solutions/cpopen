@@ -1,14 +1,14 @@
-# ClassProject Open: database schema
+# Katon360 Classroom Open: database schema
 
-[`schema.sql`](schema.sql) defines the **transactional database** of ClassProject Open, the global MOOC platform. It is a separate database from ClassProject's (`database/schema.sql` in the [cp repository](https://github.com/Techmawu-Solutions/cp)): the two platforms never share tables. They talk only through the signed partner API (spec section 25).
+[`schema.sql`](schema.sql) defines the **transactional database** of Katon360 Classroom Open, the global MOOC platform. It is a separate database from Katon360 Classroom's (`database/schema.sql` in the [cp repository](https://github.com/Techmawu-Solutions/cp)): the two platforms never share tables. They talk only through the signed partner API (spec section 25).
 
 - **Target:** MySQL 8.0+ in production.
 - **Check:** the file is verified by loading it into an empty MariaDB 10.11 database. It creates 146 tables and 296 foreign keys, plus 5 log tables partitioned by month.
 - **Load it:**
 
 ```bash
-mysql -u root -e "CREATE DATABASE classproject_open CHARACTER SET utf8mb4"
-mysql -u root classproject_open < database/schema.sql
+mysql -u root -e "CREATE DATABASE katon360_classroom_open CHARACTER SET utf8mb4"
+mysql -u root katon360_classroom_open < database/schema.sql
 ```
 
 ## Keeping it up to date
@@ -17,7 +17,7 @@ When a change adds, changes or removes something the platform stores, update all
 
 1. `schema.sql`: the table, its keys, and a comment on anything not obvious;
 2. this README (the table groups below);
-3. the spec, [`../ClassProject Open — Product Specification.md`](../ClassProject%20Open%20—%20Product%20Specification.md): the relevant section, section 0.1 status, and a Change Log row.
+3. the spec, [`../Katon360 Classroom Open — Product Specification.md`](../Katon360 Classroom%20Open%20—%20Product%20Specification.md): the relevant section, section 0.1 status, and a Change Log row.
 
 Then reload the file into an empty database to prove it runs, and drop that database.
 
@@ -87,16 +87,16 @@ erDiagram
 - **Mastery flow:** an `item_responses`, `rubric_scores`, `activity_progress` or `live_poll_answers` row produces an **`evidence`** row, weighted by its source (spec section 15.3). A worker then updates **`skill_mastery`**: the probability of mastery and a state of *exposed*, *understood*, *applied* or *verified*.
 - **Credentials:** when every `credential_criteria` row is met, a `credentials` row is created as *pending approval* or *active*. It is signed with an `issuer_keys` key, and its `credential_evidence` rows appear on the public verification page.
 
-## The ClassProject link (spec section 25)
+## The Katon360 Classroom link (spec section 25)
 
 | Table | Role |
 |---|---|
-| `api_clients` | ClassProject's partner client: a public key and a hash of its signing secret. Its scope is `partner.recommendations` only |
-| `partner_subject_mappings` | ClassProject catalogue subject code (e.g. `EMATH`) **in one country** (`country_code`, e.g. `GH`; ClassProject keeps a catalogue per country) and level band (e.g. `SHS1`–`SHS3`), mapped to Open skills, topics and that country's curriculum competencies |
+| `api_clients` | Katon360 Classroom's partner client: a public key and a hash of its signing secret. Its scope is `partner.recommendations` only |
+| `partner_subject_mappings` | Katon360 Classroom catalogue subject code (e.g. `EMATH`) **in one country** (`country_code`, e.g. `GH`; Katon360 Classroom keeps a catalogue per country) and level band (e.g. `SHS1`–`SHS3`), mapped to Open skills, topics and that country's curriculum competencies |
 | `courses.secondary_friendly`, `courses.min_age`, `courses.exam_alignment` | Decide which courses may be recommended to 13–17-year-olds |
-| `partner_referrals` | Anonymous arrivals from `?ref=classproject&subject=…&level=…`, linked to a user only if they sign up |
+| `partner_referrals` | Anonymous arrivals from `?ref=katon360-classroom&subject=…&level=…`, linked to a user only if they sign up |
 
-**No ClassProject student identity is ever stored here** (decision D13).
+**No Katon360 Classroom student identity is ever stored here** (decision D13).
 
 ## What isn't in this database
 

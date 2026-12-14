@@ -43,7 +43,7 @@ export default function Today() {
     .map((c) => {
       const hit = c.skills.find((sk) => gaps.includes(sk));
       const partner = s.profile?.fromPartner?.subject && c.subjects.includes(s.profile.fromPartner.subject);
-      const reason = hit ? `Closes a gap for your goal: ${skillName(hit)}` : partner ? "Matches the subject you came from ClassProject for" : null;
+      const reason = hit ? `Closes a gap for your goal: ${skillName(hit)}` : partner ? "Matches the subject you came from Katon360 Classroom for" : null;
       return reason ? { c, reason } : null;
     })
     .filter((x): x is { c: (typeof COURSES)[number]; reason: string } => !!x)

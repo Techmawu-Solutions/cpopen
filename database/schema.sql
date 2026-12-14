@@ -1,8 +1,8 @@
 -- =============================================================================
--- ClassProject Open — global MOOC platform — transactional database schema
+-- Katon360 Classroom Open — global MOOC platform — transactional database schema
 -- =============================================================================
 -- Target: MySQL 8.0+ (production) — verified to load on MariaDB 10.11 as well.
--- This is Open's OWN database. It never shares tables with ClassProject; the
+-- This is Open's OWN database. It never shares tables with Katon360 Classroom; the
 -- two platforms talk only through the signed partner API (spec section 25).
 --
 -- What is NOT here (by design, spec section 11.1):
@@ -70,7 +70,7 @@ CREATE TABLE tenants (
 CREATE TABLE tenant_domains (
   id           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   tenant_id    BIGINT UNSIGNED NOT NULL,
-  hostname     VARCHAR(190) NOT NULL,                         -- knust.open.classproject.com or learn.bank.com
+  hostname     VARCHAR(190) NOT NULL,                         -- knust.open.katon360classroom.com or learn.bank.com
   is_primary   BOOLEAN NOT NULL DEFAULT FALSE,
   verified_at  DATETIME NULL,
   tls_status   ENUM('pending','issued','failed') NOT NULL DEFAULT 'pending',
@@ -501,7 +501,7 @@ CREATE TABLE courses (
   subtitle            VARCHAR(255) NULL,
   level               ENUM('beginner','intermediate','advanced') NOT NULL,
   primary_language    VARCHAR(10) NOT NULL DEFAULT 'en',
-  -- Audience: ages and whether it suits secondary students (ClassProject link, spec section 25.4).
+  -- Audience: ages and whether it suits secondary students (Katon360 Classroom link, spec section 25.4).
   min_age             TINYINT UNSIGNED NOT NULL DEFAULT 13,
   secondary_friendly  BOOLEAN NOT NULL DEFAULT FALSE,
   exam_alignment      VARCHAR(40) NULL,                       -- WASSCE, BECE, IGCSE…
@@ -1471,7 +1471,7 @@ CREATE TABLE portfolio_items (
   credential_id BIGINT UNSIGNED NULL,
   url          VARCHAR(500) NULL,
   media_id     BIGINT UNSIGNED NULL,
-  verified     BOOLEAN NOT NULL DEFAULT FALSE,                -- "Verified by ClassProject Open"
+  verified     BOOLEAN NOT NULL DEFAULT FALSE,                -- "Verified by Katon360 Classroom Open"
   visible      BOOLEAN NOT NULL DEFAULT FALSE,
   position     INT UNSIGNED NOT NULL DEFAULT 0,
   created_at   DATETIME NOT NULL,
@@ -1806,7 +1806,7 @@ CREATE TABLE live_sessions (
   FOREIGN KEY (transcript_media_id) REFERENCES media_assets (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Stretches in the room (leave/rejoin keeps every stretch, as in ClassProject).
+-- Stretches in the room (leave/rejoin keeps every stretch, as in Katon360 Classroom).
 CREATE TABLE live_attendance (
   id               BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   live_session_id  BIGINT UNSIGNED NOT NULL,
@@ -2216,7 +2216,7 @@ PARTITION BY RANGE COLUMNS (queued_at) (
 );
 
 -- =============================================================================
--- 16. Partner API — ClassProject link — and other integrations (spec section 25, section 6.24)
+-- 16. Partner API — Katon360 Classroom link — and other integrations (spec section 25, section 6.24)
 -- =============================================================================
 
 -- Partner and tenant API clients (HMAC-signed requests; secret held in the vault).
@@ -2224,9 +2224,9 @@ CREATE TABLE api_clients (
   id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   public_key    VARCHAR(60) NOT NULL,                          -- X-Partner-Key
   secret_hash   CHAR(64) NOT NULL,
-  name          VARCHAR(120) NOT NULL,                          -- "ClassProject"
+  name          VARCHAR(120) NOT NULL,                          -- "Katon360 Classroom"
   kind          ENUM('partner','tenant','public') NOT NULL,
-  partner_code  VARCHAR(40) NULL,                               -- 'classproject'
+  partner_code  VARCHAR(40) NULL,                               -- 'katon360-classroom'
   tenant_id     BIGINT UNSIGNED NULL,
   scopes        JSON NOT NULL,                                  -- ["partner.recommendations"]
   rate_limit_per_min INT UNSIGNED NOT NULL DEFAULT 600,
@@ -2238,11 +2238,11 @@ CREATE TABLE api_clients (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Partner subject code (+ level band) → Open skills/topics (spec section 25.4).
--- For ClassProject the codes are its catalogue subject codes (ENG, MATH, EMATH, ICT…).
+-- For Katon360 Classroom the codes are its catalogue subject codes (ENG, MATH, EMATH, ICT…).
 CREATE TABLE partner_subject_mappings (
   id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   partner_code  VARCHAR(40) NOT NULL,
-  -- ClassProject keeps one catalogue per country, so a code is only meaningful with its country.
+  -- Katon360 Classroom keeps one catalogue per country, so a code is only meaningful with its country.
   country_code  CHAR(2)     NOT NULL DEFAULT 'GH',            -- ISO 3166-1 alpha-2
   subject_code  VARCHAR(20) NOT NULL,
   subject_name  VARCHAR(120) NOT NULL,
@@ -2258,7 +2258,7 @@ CREATE TABLE partner_subject_mappings (
   FOREIGN KEY (competency_id) REFERENCES competencies (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Arrivals from partners (?ref=classproject&subject=EMATH&level=SHS2). Anonymous until sign-up.
+-- Arrivals from partners (?ref=katon360-classroom&subject=EMATH&level=SHS2). Anonymous until sign-up.
 CREATE TABLE partner_referrals (
   id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   partner_code  VARCHAR(40) NOT NULL,
@@ -2411,7 +2411,7 @@ INSERT INTO countries (code, name, currency, default_locale, home_region, price_
 
 -- Tenant 1 is the public platform.
 INSERT INTO tenants (id, public_id, kind, name, slug, country_code, home_region, visibility, status, created_at)
-VALUES (1, '01J9ZC00000000000000000001', 'platform', 'ClassProject Open', 'open', 'GH', 'af-west', 'public', 'active', NOW());
+VALUES (1, '01J9ZC00000000000000000001', 'platform', 'Katon360 Classroom Open', 'open', 'GH', 'af-west', 'public', 'active', NOW());
 
 INSERT INTO roles (tenant_id, `key`, name, scope, is_system) VALUES
   (NULL, 'super_admin', 'Platform Super Administrator', 'platform', TRUE),
@@ -2436,7 +2436,7 @@ INSERT INTO ai_model_configs (feature, tier, provider, model, prompt_version, ac
   ('authoring',      'deep',      'anthropic', 'claude-opus-5-5',           'v1', TRUE),
   ('embedding',      'embedding', 'voyage',    'voyage-multilingual',       'v1', TRUE);
 
--- The ClassProject partner's subject names; skills/topics are mapped by admins in the
+-- The Katon360 Classroom partner's subject names; skills/topics are mapped by admins in the
 -- Partner integrations screen once the platform skill taxonomy is loaded.
 INSERT INTO frameworks (public_id, tenant_id, kind, name, version, status, created_at) VALUES
   ('01J9ZC00000000000000000002', NULL, 'curriculum', 'Ghana SHS Curriculum (GES/NaCCA)', '2023', 'draft', NOW());

@@ -33,15 +33,15 @@ export function asVerifiableCredential(v: VerifiedCredential) {
   const def = credentialById.get(v.cred.defId)!;
   return {
     "@context": ["https://www.w3.org/ns/credentials/v2", "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"],
-    id: `https://open.classproject.com/verify/${v.cred.code}`,
+    id: `https://open.katon360classroom.com/verify/${v.cred.code}`,
     type: ["VerifiableCredential", "OpenBadgeCredential"],
-    issuer: { id: "did:web:open.classproject.com", type: ["Profile"], name: def.issuer },
+    issuer: { id: "did:web:open.katon360classroom.com", type: ["Profile"], name: def.issuer },
     validFrom: v.cred.issuedAt,
     credentialSubject: {
       type: ["AchievementSubject"],
       name: v.holder,
       achievement: {
-        id: `https://open.classproject.com/credentials/${def.id}`,
+        id: `https://open.katon360classroom.com/credentials/${def.id}`,
         type: ["Achievement"],
         achievementType: def.kind === "competency" ? "Competency" : def.kind === "badge" ? "Badge" : "Certificate",
         name: def.name,

@@ -2,7 +2,7 @@ import { COURSES } from "@/lib/data/courses";
 import type { Course } from "@/lib/types";
 
 /**
- * Partner recommendations for ClassProject (spec sections 25.3–25.4). The same rules
+ * Partner recommendations for Katon360 Classroom (spec sections 25.3–25.4). The same rules
  * back the API route (app/api/v1/partner/recommendations) and the in-app
  * landing page. Input is subject codes, a level and a language — never a
  * learner's identity.

@@ -153,7 +153,7 @@ function About({ goal, weeks, setWeeks, onDone }: { goal: GoalOption; weeks: num
         <div className="grid gap-1.5">
           <Label htmlFor="yr">Year of birth</Label>
           <Input id="yr" inputMode="numeric" maxLength={4} value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ""))} className="w-32" />
-          {under13 && <p className="text-sm text-destructive">Learners under 13 join through their school. Ask your teacher about ClassProject.</p>}
+          {under13 && <p className="text-sm text-destructive">Learners under 13 join through their school. Ask your teacher about Katon360 Classroom.</p>}
         </div>
         {teen && (
           <div className="grid gap-1.5 rounded-2xl border border-sky-300 bg-sky-50 p-4 dark:border-sky-800 dark:bg-sky-950/30">

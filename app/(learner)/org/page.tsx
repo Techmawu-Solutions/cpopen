@@ -14,7 +14,7 @@ import { ORG_COLORS, ORG_COVERAGE, ORG_GROUPS, ORG_NAME, ORG_SEATS, ORG_SKILLS, 
 import { setOpen, useOpen, type OrgState } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const DOMAIN = "open.classproject.com";
+const DOMAIN = "open.katon360classroom.com";
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const setOrg = (patch: Partial<OrgState>) => setOpen((s) => ({ org: { ...s.org, ...patch } }));
 

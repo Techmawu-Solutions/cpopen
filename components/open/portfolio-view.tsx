@@ -24,7 +24,7 @@ export function PortfolioView({ s }: { s: OpenState }) {
                 <p className="mt-2 font-heading text-lg font-semibold">{pj.title}</p>
                 <p className="mt-1 line-clamp-4 text-sm text-muted-foreground">{p.summary}</p>
                 <p className="mt-2 text-xs">
-                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-900">Verified by ClassProject Open</span> · {p.finalPct}% · peer + instructor reviewed
+                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-900">Verified by Katon360 Classroom Open</span> · {p.finalPct}% · peer + instructor reviewed
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {pj.rubric.map((c) => (

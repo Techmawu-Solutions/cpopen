@@ -23,7 +23,7 @@ const KIND: Record<Tenant["kind"], string> = { platform: "Platform", university:
 /**
  * The platform super administrator's portal (spec section 5.3, section 6.26):
  * tenants, instructor verification (FR-MK-2), content and moderation, AI usage
- * and cost (section 12.6), the ClassProject partner link (section 25.6),
+ * and cost (section 12.6), the Katon360 Classroom partner link (section 25.6),
  * system health and payouts (FR-MK-4). Platform numbers are simulated.
  */
 export default function AdminPage() {
@@ -335,8 +335,8 @@ function Partner() {
   const isDev = process.env.NODE_ENV !== "production";
   return (
     <section className="rounded-2xl border bg-card p-5">
-      <h2 className="text-lg font-semibold">Partner: ClassProject</h2>
-      <p className="text-sm text-muted-foreground">Subject-based recommendations for secondary students (spec section 25). ClassProject sends subject codes and a level, never who the student is.</p>
+      <h2 className="text-lg font-semibold">Partner: Katon360 Classroom</h2>
+      <p className="text-sm text-muted-foreground">Subject-based recommendations for secondary students (spec section 25). Katon360 Classroom sends subject codes and a level, never who the student is.</p>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
         <dt className="text-muted-foreground">Key</dt>
         <dd className="font-mono text-xs">classproject-demo</dd>

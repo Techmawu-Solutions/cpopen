@@ -1,11 +1,11 @@
 # MASTER PRODUCT PROMPT
 ## Design and Architect a Next-Generation Global MOOC Platform
 
-> **Status (Sep 2026):** this brief has been answered. The platform is **ClassProject Open** (working name), and its work lives in this repository ([`README.md`](README.md)):
-> - the **product and architecture specification**, covering all 25 deliverables listed at the end of this brief: [`ClassProject Open — Product Specification.md`](ClassProject%20Open%20—%20Product%20Specification.md);
+> **Status (Sep 2026):** this brief has been answered. The platform is **Katon360 Classroom Open** (working name), and its work lives in this repository ([`README.md`](README.md)):
+> - the **product and architecture specification**, covering all 25 deliverables listed at the end of this brief: [`Katon360 Classroom Open — Product Specification.md`](Katon360%20Classroom%20Open%20—%20Product%20Specification.md);
 > - its own **database schema**: [`database/schema.sql`](database/schema.sql).
 >
-> Its link to ClassProject is that ClassProject recommends subject-matched Open courses to students (Open spec section 25; ClassProject spec section 49.2). The brief below is kept as the original input. Section references such as "brief section 14" in the spec point here.
+> Its link to Katon360 Classroom is that Katon360 Classroom recommends subject-matched Open courses to students (Open spec section 25; Katon360 Classroom spec section 49.2). The brief below is kept as the original input. Section references such as "brief section 14" in the spec point here.
 
 You are a world-class team consisting of:
 

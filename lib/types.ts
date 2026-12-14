@@ -1,5 +1,5 @@
 /**
- * ClassProject Open prototype — domain types. They mirror the spec's domain
+ * Katon360 Classroom Open prototype — domain types. They mirror the spec's domain
  * model (Section 9) and the database (database/schema.sql at the repository root) in a simplified form,
  * so screens are built against the real concepts: skills, evidence, mastery,
  * objectives, activities, credentials.
@@ -125,7 +125,7 @@ export interface Course {
   offline: boolean;
   sizeMb: number;
   languages: string[];
-  /** ClassProject catalogue subject codes (partner link, spec section 25). */
+  /** Katon360 Classroom catalogue subject codes (partner link, spec section 25). */
   subjects: string[];
   topic: string;
   schoolLevels?: [string, string];

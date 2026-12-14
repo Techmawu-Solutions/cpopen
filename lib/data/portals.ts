@@ -91,7 +91,7 @@ export interface Tenant {
 }
 
 export const TENANTS: Tenant[] = [
-  { id: "open", name: "ClassProject Open", kind: "platform", learners: 412380, courses: 30, region: "af-west", visibility: "public" },
+  { id: "open", name: "Katon360 Classroom Open", kind: "platform", learners: 412380, courses: 30, region: "af-west", visibility: "public" },
   { id: "ashesi", name: "Ashesi University", kind: "university", learners: 18240, courses: 4, region: "af-west", visibility: "public" },
   { id: "knust", name: "KNUST", kind: "university", learners: 31220, courses: 3, region: "af-west", visibility: "public" },
   { id: "ug", name: "University of Ghana", kind: "university", learners: 27410, courses: 5, region: "af-west", visibility: "public" },
