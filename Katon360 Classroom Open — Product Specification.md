@@ -1270,6 +1270,8 @@ sequenceDiagram
   O->>O: record partner referral (anonymous until sign-up)
 ```
 
+Katon360 Classroom can also link straight to a lesson, `/learn/:slug/:activityId` with the same `ref`, `subject` and `level`: its course previews offer the first lesson, or the lesson whose video they show. The lesson page records the referral just as the course page does.
+
 ## 25.3 Contract
 
 **Request** — `GET /v1/partner/recommendations`
@@ -1386,3 +1388,4 @@ Headers: `X-Partner-Key: <client id>`, `X-Partner-Timestamp: <unix>`, `X-Partner
 | Oct 2026 | Staff portals: demo accounts for a content reviewer (review queue with rubric scores), a mentor (help-request queue with safeguarding first, replies shown in the lesson, at-risk learners, sessions), an organisation admin (private academy: heat-map, assignments, invitations, frameworks, branding, SSO) and a platform super admin (tenants, instructor verification, moderation, AI usage with budget and per-feature pause, partner, health, payouts); `/studio/upload` for lesson videos with caption review, source documents and QTI packages. FR-AM-1..4 added; FR-AI-6 now stores the reply. Schema: `help_requests.response`, `responded_by`, `responded_at`; `instructor_profiles.verification_note` (296 foreign keys) | 0.1, 6.8, 6.26, 21.1 |
 | Oct 2026 | The prototype moved from `prototype/` to the root of the repo, like Katon360 Classroom's, so Vercel builds it with no Root Directory setting. Its README merged into the root README. Nothing about the product changed | 0.1, 21.1 |
 | Dec 2026 | The platform is renamed from *ClassProject Open* to **Katon360 Classroom Open**, along with Katon360 Classroom itself (it was *ClassProject*). The domain `open.katon360classroom.com` is a placeholder until one is chosen (Q1). Old partner links (`?ref=classproject`, `/partners/classproject`) keep working. The partner API's key and its `PARTNER_CLASSPROJECT_SECRET` setting keep their names, so nothing needs changing where Open is hosted | 0.1, 25, 26 |
+| Dec 2026 | Katon360 Classroom's course previews link straight to a lesson (`/learn/:slug/:activityId?ref=katon360-classroom&subject=…&level=…`); the lesson page records the anonymous referral, as the course page does | 25.2 |

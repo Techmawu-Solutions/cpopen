@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCheck, FolderKanban, PenLine, PlayCircle, Target } from "lucide-react";
@@ -17,7 +18,7 @@ import { skillName } from "@/lib/data/graph";
 import { completeActivity } from "@/lib/learning";
 import { effectiveQuestions } from "@/lib/studio-video";
 import { STATE_MEANING } from "@/lib/mastery";
-import { useOpen } from "@/lib/store";
+import { setOpen, useOpen } from "@/lib/store";
 import type { ActivityKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +33,20 @@ export default function LearnPage() {
   const s = useOpen();
   const signedIn = !!s.profile;
   // An instructor previewing their Studio draft (?questions=draft); learners always get the published questions.
-  const draft = useSearchParams().get("questions") === "draft" && s.profile?.role === "instructor";
+  const params = useSearchParams();
+  const draft = params.get("questions") === "draft" && s.profile?.role === "instructor";
+  // Katon360 Classroom can link straight to a lesson (its course previews do); log the
+  // anonymous referral as the course page does (spec section 25.2): subject and level only.
+  const ref = params.get("ref") ?? "";
+  const subject = params.get("subject") ?? undefined;
+  const level = params.get("level") ?? undefined;
+  const logged = useRef(false);
+  useEffect(() => {
+    if (["katon360-classroom", "classproject"].includes(ref) && course && !logged.current) {
+      logged.current = true;
+      setOpen((st) => ({ referrals: [...st.referrals, { subject, level, course: course.slug, at: new Date().toISOString() }] }), false);
+    }
+  }, [ref, course, subject, level]);
 
   if (!course || !found)
     return (
