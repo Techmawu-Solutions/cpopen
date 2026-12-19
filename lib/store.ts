@@ -17,7 +17,11 @@ export type PersonaId = "kwesi" | "ama" | "new" | "mensah" | "akua" | "esi" | "s
 export type Role = "learner" | "instructor" | "reviewer" | "mentor" | "org_admin" | "super_admin";
 
 export interface Profile {
+  /** Shown only: joined from the parts below, which are what a form asks for. */
   name: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
   handle: string;
   role: Role;
   /** Age band drives the under-18 rules (spec FR-ID-4, decision D12). */

@@ -2435,5 +2435,9 @@
 "enrolled learners stay on their version":"los estudiantes inscritos se quedan en su versión",
 "enrolled learners will move to it":"los estudiantes inscritos pasarán a ella",
 "Portuguese":"Portugués",
-"Spanish":"Español"
+"Spanish":"Español",
+"First name":"Nombre",
+"Middle name":"Segundo nombre",
+"Last name":"Apellido",
+"(optional)":"(opcional)"
 }

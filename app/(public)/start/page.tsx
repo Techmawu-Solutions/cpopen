@@ -131,7 +131,10 @@ let results: DiagnosticResult[] = [];
 const setResults = (r: DiagnosticResult[]) => (results = r);
 
 function About({ goal, weeks, setWeeks, onDone }: { goal: GoalOption; weeks: number; setWeeks: (n: number) => void; onDone: () => void }) {
-  const [name, setName] = useState("");
+  const [first, setFirst] = useState("");
+  const [middle, setMiddle] = useState("");
+  const [last, setLast] = useState("");
+  const name = [first, middle, last].map((p) => p.trim()).filter(Boolean).join(" ");
   const [year, setYear] = useState("");
   const [hours, setHours] = useState(4);
   const [connectivity, setConnectivity] = useState<Profile["connectivity"]>("moderate");
@@ -139,16 +142,28 @@ function About({ goal, weeks, setWeeks, onDone }: { goal: GoalOption; weeks: num
   const age = year ? new Date().getFullYear() - Number(year) : null;
   const teen = age !== null && age >= 13 && age < 18;
   const under13 = age !== null && age < 13;
-  const valid = name.trim().length > 1 && /^\d{4}$/.test(year) && !under13 && (!teen || guardian.trim().length > 5);
+  const valid = first.trim().length > 0 && last.trim().length > 0 && /^\d{4}$/.test(year) && !under13 && (!teen || guardian.trim().length > 5);
 
   return (
     <section>
       <h1 className="text-3xl font-semibold">A little about you</h1>
       <p className="mt-1 text-muted-foreground">So we can plan “{goal.label}” around your life — not the other way round.</p>
       <div className="mt-6 grid gap-4">
-        <div className="grid gap-1.5">
-          <Label htmlFor="nm">Your name</Label>
-          <Input id="nm" value={name} onChange={(e) => setName(e.target.value)} />
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-1.5">
+            <Label htmlFor="nm-first">First name</Label>
+            <Input id="nm-first" autoComplete="given-name" value={first} onChange={(e) => setFirst(e.target.value)} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="nm-middle">
+              Middle name <span className="font-normal text-muted-foreground">(optional)</span>
+            </Label>
+            <Input id="nm-middle" autoComplete="additional-name" value={middle} onChange={(e) => setMiddle(e.target.value)} />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="nm-last">Last name</Label>
+            <Input id="nm-last" autoComplete="family-name" value={last} onChange={(e) => setLast(e.target.value)} />
+          </div>
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="yr">Year of birth</Label>
@@ -198,7 +213,10 @@ function About({ goal, weeks, setWeeks, onDone }: { goal: GoalOption; weeks: num
           setOpen({
             persona: "new",
             profile: {
-              name: name.trim(),
+              name,
+              firstName: first.trim(),
+              middleName: middle.trim() || undefined,
+              lastName: last.trim(),
               handle,
               role: "learner",
               ageBand: teen ? "teen" : "adult",
